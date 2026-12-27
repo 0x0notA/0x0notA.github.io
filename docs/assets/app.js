@@ -618,14 +618,14 @@
             status.textContent=data.error||'The server did not confirm your request. Please try again.'
             throw Error()
           }
-          status.textContent=preview?'Verification passed. No subscription or email was created.':'Check your inbox for a confirmation link if your address is eligible.'
+          status.textContent=preview?'Verification passed. No subscription or email was created.':'Thank you for signing up. No email confirmation is needed.'
           submit.textContent=preview?'Verified':'Request received'
           timer=setTimeout(()=>d.close(),3500)
         }catch(err){
           if(current!==session)return
           busy=false;token='';submit.textContent=preview?'Test verification':'Subscribe'
           retry.hidden=false
-          if(!status.textContent)status.textContent=err.name==='TimeoutError'?'The request timed out. Check your inbox before retrying.':'Could not reach the server. Check your connection and retry.'
+          if(!status.textContent)status.textContent=err.name==='TimeoutError'?'The request timed out. Please retry in 30 seconds.':'Could not reach the server. Check your connection and retry.'
         }
       }
       const fail=code=>{
