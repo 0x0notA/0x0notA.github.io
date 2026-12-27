@@ -331,84 +331,90 @@
     syncGalleryHash();
   }
 
-  /* donation unit calculators */
-  document.querySelectorAll("[data-donate-calc]").forEach(function (box) {
-    var unit = Number(box.getAttribute("data-unit") || 0);
-    if (!unit) return;
-    var qty = 1;
-    var qtyEl = box.querySelector("[data-calc-qty]");
-    var totalEl = box.querySelector("[data-calc-total]");
-    var payEl = box.querySelector("[data-calc-pay]");
-    var baseHref = payEl ? payEl.getAttribute("href").split("&am=")[0] : "";
-    function sync() {
-      var amt = qty * unit;
-      if (qtyEl) qtyEl.textContent = String(qty);
-      if (totalEl) totalEl.textContent = amt.toLocaleString("en-IN");
-      if (payEl && baseHref) payEl.setAttribute("href", baseHref + "&am=" + amt);
-    }
-    box.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-calc-delta]");
-      if (!b) return;
-      qty = Math.max(1, Math.min(100, qty + Number(b.getAttribute("data-calc-delta") || 0)));
-      sync();
-    });
-  });
-
-  /* contact form submission (Formspree / JSON AJAX POST or mailto fallback) */
+  /* Same-page contact form. Only the server can confirm delivery. */
   var cForm = document.querySelector("[data-contact-form]");
   if (cForm) {
-    cForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var fd = new FormData(cForm);
-      if (String(fd.get("_gotcha") || "").trim()) return;
-      var statusEl = cForm.querySelector("[data-contact-status]");
-      var submitBtn = cForm.querySelector("[data-contact-submit]");
-      var endpoint = cForm.getAttribute("data-endpoint") || "";
-      var emailTo = cForm.getAttribute("data-email") || "";
-      var topic = String(fd.get("topic") || "General enquiry");
-      var payload = {
-        name: String(fd.get("name") || "").trim(),
-        email: String(fd.get("email") || "").trim(),
-        phone: String(fd.get("phone") || "").trim(),
-        topic: topic,
-        _subject: "[" + topic + "] ESPT Website Enquiry",
-        message: String(fd.get("message") || "").trim()
-      };
-      if (endpoint && endpoint.slice(0, 8).toLowerCase() === "https://") {
-        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending..."; }
-        if (statusEl) { statusEl.className = "fine-print"; statusEl.textContent = "Sending message..."; }
-        fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload)
-        }).then(function (r) {
-          return r.json().catch(function () { return {}; }).then(function (data) {
-            if (!r.ok) {
-              var msg = (Array.isArray(data.errors) && data.errors.length)
-                ? data.errors.map(function (it) { return it.message; }).join(", ")
-                : (data.error || ("HTTP " + r.status));
-              throw new Error(msg);
-            }
-            cForm.reset();
-            if (statusEl) {
-              statusEl.className = "fine-print contact-status-ok";
-              statusEl.textContent = "Thank you | your message has been sent.";
-            }
-          });
-        }).catch(function (err) {
-          if (statusEl) {
-            statusEl.className = "fine-print contact-status-err";
-            statusEl.textContent = (err && err.message ? err.message + " | " : "Could not send online | ") + "please email " + emailTo;
-          }
-        }).then(function () {
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Send message"; }
-        });
-      } else if (emailTo) {
-        var body = "Name: " + payload.name + "\nEmail: " + payload.email + "\nPhone: " + payload.phone + "\n\n" + payload.message;
-        window.location.href = "mailto:" + encodeURIComponent(emailTo) + "?subject=" + encodeURIComponent("[" + topic + "] Website Enquiry") + "&body=" + encodeURIComponent(body);
-        if (statusEl) { statusEl.className = "fine-print"; statusEl.textContent = "Opening your email app..."; }
+    var contactApi = "https://espt-contact.vercel.app/api/contact";
+    var statusEl = cForm.querySelector("[data-contact-status]");
+    var sendBtn = cForm.querySelector("[data-contact-submit]");
+    var picture = cForm.querySelector("[data-code]");
+    var refresh = cForm.querySelector("[data-refresh]");
+    var listen = cForm.querySelector("[data-listen]");
+    var thanks = document.querySelector(".contact-thanks");
+    var sound = new Audio();
+    var challenge = "";
+    var sending = false;
+
+    async function loadCode(message) {
+      refresh.disabled = listen.disabled = sendBtn.disabled = true;
+      sound.pause();
+      picture.hidden = true;
+      challenge = "";
+      cForm.elements.answer.value = "";
+      statusEl.textContent = message || "";
+      try {
+        var r = await fetch(contactApi, {cache:"no-store", signal:AbortSignal.timeout(15000)});
+        var data = await r.json();
+        if (!r.ok || !data.token || !data.image || !data.audio) throw Error();
+        picture.src = "data:image/svg+xml;base64," + data.image;
+        picture.hidden = false;
+        sound.src = "data:audio/wav;base64," + data.audio;
+        challenge = data.token;
+        listen.disabled = sendBtn.disabled = false;
+      } catch (error) {
+        statusEl.textContent = "Couldn’t load verification. Select New code to try again.";
+      } finally { refresh.disabled = false; }
+    }
+    refresh.onclick = function () { loadCode(); };
+    listen.onclick = function () {
+      sound.currentTime = 0;
+      sound.play().catch(function () { statusEl.textContent = "Couldn’t play audio. Please request a new code."; });
+    };
+    cForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (!challenge || sending) return;
+      sending = true;
+      sendBtn.disabled = listen.disabled = refresh.disabled = true;
+      sendBtn.textContent = "Sending…";
+      sound.pause();
+      statusEl.textContent = "";
+      var payload = Object.fromEntries(new FormData(cForm));
+      payload.token = challenge;
+      challenge = "";
+      try {
+        var response = await fetch(contactApi, {method:"POST", headers:{"Content-Type":"application/json"},
+          body:JSON.stringify(payload), signal:AbortSignal.timeout(25000)});
+        var result = await response.json();
+        if (response.ok && result.ok === true) {
+          cForm.reset();
+          cForm.hidden = true;
+          thanks.hidden = false;
+          thanks.focus();
+        } else {
+          var errors = {captcha:"That code didn’t match. Enter the new code.", expired:"Your code expired. Enter the new code.",
+            fields:"Check your name, email, phone and message, then enter the new code."};
+          await loadCode(errors[result.error] || "We couldn’t confirm delivery. Your message is still here.");
+          cForm.elements.answer.focus();
+        }
+      } catch (error) {
+        await loadCode("We couldn’t confirm delivery. Check your connection before trying again.");
+      } finally {
+        sending = false;
+        sendBtn.textContent = "Send message";
       }
     });
+    thanks.querySelector("[data-another]").onclick = function () {
+      thanks.hidden = true;
+      cForm.hidden = false;
+      cForm.elements.name.focus();
+      loadCode();
+    };
+    if ("IntersectionObserver" in window) {
+      var codeObserver = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { codeObserver.disconnect(); loadCode(); }
+      }, {rootMargin:"250px"});
+      codeObserver.observe(cForm);
+    } else loadCode();
   }
 
   /* back to top */
@@ -478,18 +484,4 @@
     }
   });
 
-  /* copy buttons */
-  document.querySelectorAll("[data-copy]").forEach(function (el) {
-    var btn = el.querySelector(".copy-btn");
-    if (!btn) return;
-    btn.addEventListener("click", function () {
-      var text = el.getAttribute("data-copy") || el.textContent;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(function () {
-          btn.textContent = "copied";
-          setTimeout(function () { btn.textContent = "copy"; }, 1600);
-        });
-      }
-    });
-  });
 })();
