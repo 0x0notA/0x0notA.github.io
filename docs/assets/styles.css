@@ -377,9 +377,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .giving-example { margin-top:auto; color:var(--ink); font-weight:600; }
 .wrap.giving-help { display:flex; flex-wrap:wrap; gap:14px 30px; padding-block:36px 60px; text-decoration:underline; text-underline-offset:4px; }
 @media(max-width:760px){
-  .wrap.giving { grid-template-columns:1fr; gap:28px; }
-  .giving .giving-action { width:100%; }
-  .giving-photo { aspect-ratio:1.65; }
+  .wrap.giving { grid-template-columns:minmax(0,1fr); gap:0; }
+  .giving .giving-action { width:100%; margin:24px 0 0; }
+  .giving-photo { aspect-ratio:1.65; margin-top:32px; }
 }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;  }
 .badge-row { display: flex; gap: 8px; margin-top: 22px; }
