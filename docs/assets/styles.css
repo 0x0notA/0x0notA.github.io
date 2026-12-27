@@ -510,6 +510,24 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   transition: border-color 0.15s var(--ease), background 0.15s var(--ease), color 0.15s var(--ease);
 }
 .social-icon-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); text-decoration: none; }
+.nl-footer { margin-top:18px; max-width:320px }
+.nl-footer h3 { font-size:16px; line-height:1.25 }
+.nl-footer .footer-note { margin:5px 0 12px }
+.nl-trigger.btn { gap:8px; white-space:normal; max-width:100%; padding:11px 16px; font-size:14px; line-height:1.35 }
+.nl-trigger svg { flex:none }
+#nl-dialog .nl-retry { background:none; color:inherit; font:inherit; cursor:pointer; text-decoration:underline; border:0; min-height:40px }
+#updates .nl-trigger { margin-bottom:24px }
+#story .nl-trigger { margin-top:16px }
+#nl-dialog { margin:auto; width:min(440px,94vw); max-height:90dvh; padding:clamp(18px,5vw,32px); border:0; border-radius:22px; color:var(--ink); background:var(--paper) }
+#nl-dialog::backdrop { background:rgba(8,35,30,.55) }
+#nl-dialog form { display:grid; gap:16px; font-size:15px }
+#nl-dialog h2 { font-size:26px; padding-right:28px }
+#nl-dialog .nl-close { position:absolute; right:8px; top:8px; width:44px; height:44px; border:0; background:none; font-size:26px; color:inherit; cursor:pointer }
+#nl-dialog input[type=email] { display:block; margin-top:5px; width:100%; border:1px solid #849e95; border-radius:10px; padding:12px; font:inherit; font-size:16px }
+.nl-consent { display:flex; gap:10px; align-items:flex-start }
+.nl-consent input { flex:none; width:18px; height:18px; margin-top:3px }
+#nl-dialog [role=status]:empty { display:none }
+#nl-dialog button:disabled { opacity:.65; cursor:wait }
 .footer-legal {
   max-width: 1280px; margin: 40px auto 0; padding: 16px 32px 0; border-top: 1px solid var(--fog);
   display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
@@ -654,7 +672,15 @@ h1,h2,h3,.display{min-width:0;overflow-wrap:break-word}
 .brand-logo, .brand svg { width: 26px; height: 26px; object-fit: contain; }
 .brand-mark { font: 700 21px var(--display); text-transform: uppercase; letter-spacing: -.045em; }
 .brand-sub { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-.nav, .nav-links { display: flex; flex: 1; align-items: center; gap: 5%; }
+.nav, .nav-links { display: flex; flex: 1; align-items: center; gap: 2.5%; }
+.nav-actions { display:flex; align-items:center; gap:12px }
+.nav-sub-mobile {display:none}
+.topbar .nl-trigger { display:inline-flex; align-items:center; justify-content:center; font-weight:500;line-height:1.3; font-family:inherit; font-size:13px; padding:10px 15px; border-radius:30px; background:var(--ink); color:var(--canvas); min-height:0 }
+.topbar .nl-trigger:hover { background:var(--ember); color:white }
+.nav-actions .nl-trigger { background:transparent; color:var(--ink); border:1px solid currentColor; padding:6px 12px; white-space:nowrap; font-size:12px }
+.nav-news { margin-left:auto; width:min(26vw,300px) }
+.nav-news p { font-size:15px; line-height:1.5; margin:0 0 16px; max-width:28ch }
+.nav-drawer-foot .nl-trigger { margin-bottom:20px }
 .nav-links { justify-content: space-between; gap: 8px; }
 .topbar .nav-link:focus-visible { outline-offset: -2px; border-radius: 4px; }
 .nav-link, .topbar button.nav-link {
@@ -682,7 +708,13 @@ h1,h2,h3,.display{min-width:0;overflow-wrap:break-word}
 .nav-backdrop.is-open { opacity: 1; pointer-events: auto; }
 @keyframes nav-in { from { opacity: 0; transform: translateY(-9px); } }
 @keyframes nav-reveal { from { clip-path: inset(0 0 100%); } }
-@media (max-width: 860px) {
+@media (max-width: 1120px) {
+  .topbar:not(.is-nav-open) .nav-sub-mobile { display:block; margin-left:auto }
+  .topbar .nav-sub-mobile .btn { background:none; border:1px solid currentColor; color:var(--ink); padding:6px 10px; font-size:12px }
+  .topbar .nav-toggle {margin-left:0}
+  .nav-actions { display:none }
+  .nav-news { width:100%; margin:24px 0 0; border-top:1px solid #73857740; padding-top:20px }
+  .nav-news p { display:none }
   html:has(.is-nav-open) { overflow: hidden; }
   .topbar { height: 48px; padding: 0 10px 0 18px; }
   .nav-toggle { display: grid; place-content: center; gap: 6px; margin-left: auto; width: 44px; height: 44px; z-index: 2; }
