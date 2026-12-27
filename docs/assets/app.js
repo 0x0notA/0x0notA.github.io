@@ -1,4 +1,4 @@
-/* ESPT public site — compiled behaviour (vanilla JS, no dependencies) */
+/* ESPT public site | compiled behaviour (vanilla JS, no dependencies) */
 (function () {
   "use strict";
 
@@ -70,7 +70,7 @@
     }
     function startAuto() {
       if (timer) clearInterval(timer);
-      if (!reduce && slides.length > 1) {
+      if (!reduce && slides.length > 1 && !slider.matches(":focus-within") && !slider.hasAttribute("data-stopped")) {
         timer = setInterval(function () {
           if (!slider.classList.contains("is-paused")) showSlide(cur + 1);
         }, 5500);
@@ -96,6 +96,18 @@
     });
     slider.addEventListener("mouseenter", function () { slider.classList.add("is-paused"); });
     slider.addEventListener("mouseleave", function () { slider.classList.remove("is-paused"); });
+    if (!reduce) {
+      var pause = document.createElement("button");
+      pause.className = "slide-pause";
+      pause.textContent = "Pause";
+      slider.appendChild(pause);
+      pause.onclick = function () {
+        pause.textContent = slider.toggleAttribute("data-stopped") ? "Play" : "Pause";
+        startAuto();
+      };
+      slider.addEventListener("focusin", function () { clearInterval(timer); });
+      slider.addEventListener("focusout", function () { setTimeout(startAuto, 0); });
+    }
     startAuto();
   }
 
@@ -166,7 +178,7 @@
         var displayNum = posMod(curIdx, tmItems.length) + 1;
         if (tmCountEl) tmCountEl.textContent = String(displayNum).padStart(2, "0") + " / " + String(tmItems.length).padStart(2, "0");
         if (tmTitleEl) tmTitleEl.textContent = active.title || "";
-        if (tmSubEl) tmSubEl.textContent = [active.sec, active.date].filter(Boolean).join(" · ");
+        if (tmSubEl) tmSubEl.textContent = [active.sec, active.date].filter(Boolean).join(" / ");
         if (tmDescEl) {
           tmDescEl.textContent = active.desc || "";
           tmDescEl.style.display = active.desc ? "" : "none";
@@ -321,13 +333,13 @@
             cForm.reset();
             if (statusEl) {
               statusEl.className = "fine-print contact-status-ok";
-              statusEl.textContent = "Thank you — your message has been sent.";
+              statusEl.textContent = "Thank you | your message has been sent.";
             }
           });
         }).catch(function (err) {
           if (statusEl) {
             statusEl.className = "fine-print contact-status-err";
-            statusEl.textContent = (err && err.message ? err.message + " — " : "Could not send online — ") + "please email " + emailTo;
+            statusEl.textContent = (err && err.message ? err.message + " | " : "Could not send online | ") + "please email " + emailTo;
           }
         }).then(function () {
           if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Send message"; }
