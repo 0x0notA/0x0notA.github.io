@@ -607,13 +607,17 @@
         ev.preventDefault()
         if(!token||busy)return
         busy=submit.disabled=true
-        submit.textContent='Subscribing…'
+        const preview=window.ESPT_VERIFY_ONLY===true
+        submit.textContent=preview?'Verifying…':'Subscribing…'
+        status.textContent=''
         try{
-          const preview=window.ESPT_VERIFY_ONLY===true
           const r=await fetch(preview?'/api/newsletter/check':'https://espt-newsletter-stage.arshadalomahmed132.workers.dev/api/newsletter/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(20000),body:JSON.stringify(preview?{token}:{email:f.querySelector('[type=email]').value,consent:f.querySelector('[type=checkbox]').checked,token})})
-          const data=await r.json()
+          const data=await r.json().catch(()=>({}))
           if(current!==session)return
-          if(!r.ok||!data.ok)throw Error(data.error||'Please try again later.')
+          if(!r.ok||!data.ok){
+            status.textContent=data.error||'The server did not confirm your request. Please try again.'
+            throw Error()
+          }
           status.textContent=preview?'Verification passed. No subscription or email was created.':'Check your inbox for a confirmation link if your address is eligible.'
           submit.textContent=preview?'Verified':'Request received'
           timer=setTimeout(()=>d.close(),3500)
@@ -621,7 +625,7 @@
           if(current!==session)return
           busy=false;token='';submit.textContent=preview?'Test verification':'Subscribe'
           retry.hidden=false
-          status.textContent=err.message||'Please try again later.'
+          if(!status.textContent)status.textContent=err.name==='TimeoutError'?'The request timed out. Check your inbox before retrying.':'Could not reach the server. Check your connection and retry.'
         }
       }
       const fail=code=>{
