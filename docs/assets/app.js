@@ -344,8 +344,73 @@
     var sound = new Audio();
     var challenge = "";
     var sending = false;
+    var googleBox = cForm.querySelector("[data-google-check]");
+    var widget;
+    var useGoogle = false;
+
+    function selectGoogle(active) {
+      useGoogle = active;
+      if (googleBox) googleBox.hidden = !active;
+      cForm.querySelector(".challenge-row").hidden = active;
+      cForm.elements.answer.closest("label").hidden = active;
+      cForm.elements.answer.disabled = active;
+      challenge = "";
+      sendBtn.disabled = true;
+    }
+
+    function useDigits() {
+      selectGoogle(false);
+      loadCode();
+    }
+    if (googleBox) googleBox.querySelector("[data-use-code]").onclick = useDigits;
+
+    async function startVerification() {
+      if (cForm.dataset.verification !== "google" || location.protocol !== "https:" || window !== window.top) return useDigits();
+      selectGoogle(true);
+      statusEl.textContent = "Loading verification…";
+      try {
+        var r = await fetch(contactApi + "?provider=google", {cache:"no-store",signal:AbortSignal.timeout(8000)});
+        if (!r.ok) throw Error();
+        var config = await r.json();
+        if (!useGoogle) return;
+        if (!config.siteKey) return useDigits();
+        await new Promise(function (resolve, reject) {
+          var script = document.createElement("script");
+          var timer = setTimeout(reject, 10000);
+          window.esptRecaptchaReady = function () { clearTimeout(timer); resolve(); };
+          script.onerror = function () { clearTimeout(timer); reject(); };
+          script.src = "https://www.google.com/recaptcha/api.js?onload=esptRecaptchaReady&render=explicit";
+          document.head.appendChild(script);
+        });
+        if (!useGoogle) return;
+        statusEl.textContent = "";
+        widget = window.grecaptcha.render(googleBox.querySelector("[data-google-widget]"), {
+          sitekey:config.siteKey, size:googleBox.clientWidth < 310 ? "compact" : "normal",
+          callback:function (value) {
+            if (!useGoogle || sending) return;
+            challenge = value;
+            statusEl.textContent = "";
+            sendBtn.disabled = false;
+          },
+          "expired-callback":function () {
+            if (!useGoogle || sending) return;
+            challenge = "";
+            sendBtn.disabled = true;
+            statusEl.textContent = "Verification expired. Please check the box again.";
+          },
+          "error-callback":function () { if (useGoogle && !sending) useDigits(); }
+        });
+      } catch (error) { if (useGoogle) useDigits(); }
+    }
 
     async function loadCode(message) {
+      if (useGoogle) {
+        challenge = "";
+        sendBtn.disabled = true;
+        statusEl.textContent = message || "";
+        window.grecaptcha.reset(widget);
+        return;
+      }
       refresh.disabled = listen.disabled = sendBtn.disabled = true;
       sound.pause();
       picture.hidden = true;
@@ -379,6 +444,8 @@
       sound.pause();
       statusEl.textContent = "";
       var payload = Object.fromEntries(new FormData(cForm));
+      delete payload["g-recaptcha-response"];
+      payload.provider = useGoogle ? "google" : "digits";
       payload.token = challenge;
       challenge = "";
       try {
@@ -392,9 +459,10 @@
           thanks.focus();
         } else {
           var errors = {captcha:"That code didn’t match. Enter the new code.", expired:"Your code expired. Enter the new code.",
-            fields:"Check your name, email, phone and message, then enter the new code."};
+            recaptcha:"Google couldn’t verify your response. Try again or use a six-digit code.",
+            fields:"Check your name, email, phone and message, then verify again."};
           await loadCode(errors[result.error] || "We couldn’t confirm delivery. Your message is still here.");
-          cForm.elements.answer.focus();
+          if (!useGoogle) cForm.elements.answer.focus();
         }
       } catch (error) {
         await loadCode("We couldn’t confirm delivery. Check your connection before trying again.");
@@ -411,10 +479,10 @@
     };
     if ("IntersectionObserver" in window) {
       var codeObserver = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { codeObserver.disconnect(); loadCode(); }
+        if (entries[0].isIntersecting) { codeObserver.disconnect(); startVerification(); }
       }, {rootMargin:"250px"});
       codeObserver.observe(cForm);
-    } else loadCode();
+    } else startVerification();
   }
 
   /* back to top */

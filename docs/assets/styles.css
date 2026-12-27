@@ -471,7 +471,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .challenge-row img { border-radius:10px; max-width:100%; background:#f3f6ed; }
 .challenge-actions { display:flex; gap:18px; }
 .challenge-row img[hidden], .contact-form[hidden], .contact-form-panel:has(.contact-thanks:not([hidden])) .contact-form-head { display:none; }
-.challenge-row button { color:var(--ink); background:none; border:none; font:600 14px var(--font); min-height:44px; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
+.challenge-row button, [data-use-code] { color:var(--ink); background:none; border:none; font:600 14px var(--font); min-height:44px; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
+.contact-form .human-check [hidden] { display:none; }
 .contact-form .human-check input[name=answer] { max-width:184px; font-size:18px; letter-spacing:.25em; }
 .contact-form button:disabled { opacity:.6; cursor:wait; }
 .contact-form [data-contact-submit] { align-self:flex-start; }
