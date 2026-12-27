@@ -10,7 +10,7 @@
     var backdrop = document.getElementById("nav-backdrop");
     var back = nav.querySelector(".nav-back");
     var list = nav.querySelector(".nav-links");
-    var compact = window.matchMedia("(max-width: 860px)");
+    var compact = window.matchMedia("(max-width: 1120px)");
     var activeButton = null;
     var savedScroll = 0;
     var leaveTimer;
@@ -64,7 +64,7 @@
     bar.addEventListener("pointerover", function (event) {
       if (compact.matches || event.pointerType !== "mouse") return;
       clearTimeout(leaveTimer);
-      var trigger = event.target.closest(".nav-link, .brand, .nav-cta");
+      var trigger = event.target.closest(".nav-link, .brand, .nav-actions");
       if (trigger) showPanel(trigger.matches("button.nav-link") ? trigger : null);
     });
     bar.addEventListener("pointerleave", function () {
@@ -78,7 +78,7 @@
       if (!compact.matches && activeButton && !activeButton.parentNode.contains(event.target)) showPanel(null);
     });
     nav.addEventListener("click", function (event) {
-      if (event.target.closest("a")) setMenu(false);
+      if (event.target.closest("a,.nl-trigger")) setMenu(false);
     });
     window.addEventListener("keydown", function (event) {
       if (event.key === "Escape") {
@@ -553,3 +553,91 @@
   });
 
 })();
+
+;(function newsletterClient(){
+    const d=document.getElementById('nl-dialog')
+    if(!d)return
+    const f=d.querySelector('form'),submit=f.querySelector('[type=submit]'),status=f.querySelector('[role=status]'),box=f.querySelector('.nl-check')
+    const retry=f.querySelector('.nl-retry')
+    let script,widget,timer,session=0
+    function load(){
+      if(window.turnstile)return Promise.resolve()
+      if(!script)script=new Promise((resolve,reject)=>{
+        const el=document.createElement('script')
+        el.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+        const timeout=setTimeout(()=>el.onerror(),15000)
+        el.onload=()=>{clearTimeout(timeout);resolve()}
+        el.onerror=()=>{clearTimeout(timeout);el.remove();script=null;reject(Error())}
+        document.head.append(el)
+      })
+      return script
+    }
+    d.onclose=()=>{
+      session++
+      clearTimeout(timer)
+      if(widget!=null)window.turnstile.remove(widget)
+      widget=null
+      retry.hidden=true
+      f.reset()
+      submit.disabled=true
+      submit.textContent=window.ESPT_VERIFY_ONLY?'Test verification':'Subscribe'
+      status.textContent=''
+    }
+    f.querySelector('.nl-close').onclick=()=>d.close()
+    for(const btn of document.querySelectorAll('.nl-trigger'))btn.onclick=()=>{
+      if(window.ESPT_PREVIEW_MODE&&window.parent!==window){
+        parent.postMessage({esptNewsletter:true},'*')
+        return
+      }
+      if(location.protocol==='file:'){
+        window.open('https://espt-newsletter-stage.arshadalomahmed132.workers.dev/newsletter-preview','_blank','noopener')
+        return
+      }
+      if(!d.open){d.showModal();verify()}
+    }
+    retry.onclick=verify
+    async function verify(){
+      const current=++session
+      retry.hidden=true
+      if(widget!=null){window.turnstile.remove(widget);widget=null}
+      submit.disabled=true
+      let busy=false,token=''
+      status.textContent='Loading verification…'
+      f.onsubmit=async ev=>{
+        ev.preventDefault()
+        if(!token||busy)return
+        busy=submit.disabled=true
+        submit.textContent='Subscribing…'
+        try{
+          const preview=window.ESPT_VERIFY_ONLY===true
+          const r=await fetch(preview?'/api/newsletter/check':'https://espt-newsletter-stage.arshadalomahmed132.workers.dev/api/newsletter/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(20000),body:JSON.stringify(preview?{token}:{email:f.querySelector('[type=email]').value,consent:f.querySelector('[type=checkbox]').checked,token})})
+          const data=await r.json()
+          if(current!==session)return
+          if(!r.ok||!data.ok)throw Error(data.error||'Please try again later.')
+          status.textContent=preview?'Verification passed. No subscription or email was created.':'Check your inbox for a confirmation link if your address is eligible.'
+          submit.textContent=preview?'Verified':'Request received'
+          timer=setTimeout(()=>d.close(),3500)
+        }catch(err){
+          if(current!==session)return
+          busy=false;token='';submit.textContent=preview?'Test verification':'Subscribe'
+          retry.hidden=false
+          status.textContent=err.message||'Please try again later.'
+        }
+      }
+      const fail=code=>{
+        if(current===session&&!busy){
+          token='';submit.disabled=true;retry.hidden=false
+          status.textContent=String(code)==='110200'?'This website address is not registered with Cloudflare.':'Verification could not load. Check your connection and allow challenges.cloudflare.com, then retry.'
+        }
+        return true
+      }
+      try{
+        await load()
+        if(current!==session)return
+        widget=window.turnstile.render(box,{sitekey:'0x4AAAAAAHEJaPnRrC4UBOZ4',action:'newsletter',size:box.clientWidth<300?'compact':'flexible',
+          callback:t=>{if(current===session&&!busy){status.textContent='';token=t;submit.disabled=false;retry.hidden=true}},
+          'error-callback':fail,'timeout-callback':fail,'expired-callback':()=>{if(current===session&&!busy){fail();status.textContent='Verification expired. Please retry.'}}})
+        if(status.textContent==='Loading verification…')status.textContent=''
+      }catch{fail()}
+    }
+  })();
