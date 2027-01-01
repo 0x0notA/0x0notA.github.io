@@ -1,0 +1,1952 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Aluminium–Chlorine Thermochemical Cycle — Summer Research Internship Proposal</title>
+  <meta name="description" content="Summer Research Internship Proposal: Energy, exergy and cost analysis of the aluminium–chlorine thermochemical cycle for hydrogen and aluminium co-production. IIT Guwahati, July 2027.">
+  <style>
+:root {
+  /* Palette — neutral paper ramp tinted slightly toward slate */
+  --paper: #f7f6f2;
+  --surface: #ffffff;
+  --surface-2: #efede7;
+  --surface-code: #f1efe9;
+  --rule: rgba(22, 34, 41, 0.13);
+  --rule-strong: rgba(22, 34, 41, 0.28);
+
+  --ink: #162229;
+  --ink-secondary: #41515a;
+  --ink-muted: #586973;
+
+  /* Author's anchor color from research.tex */
+  --accent: #164d66;
+  --accent-hover: #0f3a4e;
+  --accent-soft: #e6eff3;
+  --accent-line: rgba(22, 77, 102, 0.28);
+
+  /* Diagram-only focal color (1–2 nodes max per figure) */
+  --focal: #bf4520;
+  --focal-soft: #faece7;
+  --focal-line: rgba(191, 69, 32, 0.35);
+
+  /* Typography */
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-math: "STIX Two Text", "STIX Two Math", "Cambria Math", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Scale & spacing (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Layout */
+  --container-max: 1120px;
+  --measure: 68ch;
+  --nav-height: 60px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 320ms;
+}
+
+/* Reset & base floor */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + var(--space-6));
+}
+
+body.present-mode {
+  background-color: var(--surface-2);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+p {
+  margin: 0 0 var(--space-4);
+  max-width: var(--measure);
+  color: var(--ink);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  font-weight: 600;
+}
+
+/* Reading progress bar */
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  background: transparent;
+  pointer-events: none;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 100%;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 80ms linear;
+}
+
+/* Header navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--nav-height);
+  background-color: rgba(247, 246, 242, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header-inner {
+  max-width: var(--container-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent);
+  color: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink-secondary);
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+  padding: var(--space-1) 0;
+  border-bottom: 1.5px solid transparent;
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rule-strong);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.btn:hover {
+  background-color: var(--surface-2);
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--surface);
+}
+
+.btn-quiet {
+  border-color: var(--rule);
+  background-color: transparent;
+  color: var(--ink-secondary);
+}
+
+.btn-quiet:hover {
+  background-color: var(--surface-2);
+  color: var(--ink);
+}
+
+/* Container & sections */
+.page-main {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.section {
+  padding: var(--space-16) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.section-hero {
+  border-top: none;
+  padding: var(--space-16) 0 var(--space-16);
+  min-height: min(680px, calc(100svh - var(--nav-height)));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: var(--space-12);
+  align-items: end;
+}
+
+.doc-tag {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: var(--space-4);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.1rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 var(--space-5);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.hero-subtitle {
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  margin: 0 0 var(--space-8);
+  max-width: 44ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+/* Title-page metadata sheet */
+.meta-sheet {
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.meta-row {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.meta-row:first-child {
+  padding-top: 0;
+}
+
+.meta-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.meta-key {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: var(--space-1);
+}
+
+.meta-val {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.meta-val-sub {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+/* Reaction banner in hero */
+.hero-reaction {
+  margin-top: var(--space-10);
+  padding: var(--space-5) var(--space-6);
+  background-color: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.hero-reaction-caption {
+  font-size: 14px;
+  color: var(--ink-secondary);
+  max-width: 52ch;
+  margin: 0;
+}
+
+/* Section header */
+.section-head {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: baseline;
+  margin-bottom: var(--space-8);
+}
+
+.section-num {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0 0 var(--space-2);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.section-lead {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  max-width: 62ch;
+  margin: 0;
+}
+
+/* Two-column prose layout */
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.split-grid-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.subsection-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 var(--space-3);
+}
+
+.callout-note {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-left: 2px solid var(--rule-strong);
+  background-color: var(--surface-2);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+/* Research questions list */
+.rq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.rq-item {
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.rq-id {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rq-text {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Publication-grade MathML equations */
+.eq-card {
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  margin: var(--space-6) 0;
+}
+
+.eq-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.eq-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+.eq-ref {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.eq-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  overflow-x: auto;
+  padding: var(--space-3) 0;
+}
+
+.eq-formula {
+  flex: 1 1 auto;
+  text-align: center;
+  font-family: var(--font-math);
+  font-size: 1.22rem;
+  line-height: 1.8;
+  color: var(--ink);
+  min-width: min-content;
+}
+
+.eq-formula-left {
+  text-align: left;
+  font-size: 1.15rem;
+}
+
+.eq-formula math {
+  font-family: var(--font-math);
+  font-size: 1.05em;
+}
+
+.eq-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.eq-notes {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--rule-strong);
+  font-size: 14px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+/* Interactive variable pills */
+.var-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.var-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-math);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.var-btn:hover {
+  border-color: var(--accent-line);
+  background-color: var(--accent-soft);
+}
+
+.var-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--surface);
+}
+
+.var-detail {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--accent-soft);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+/* Figures & editorial SVG diagrams */
+.figure-card {
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  margin: var(--space-8) 0;
+}
+
+.figure-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.figure-heading {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+.figure-sub {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin: 2px 0 0;
+}
+
+.seg-control {
+  display: inline-flex;
+  padding: 2px;
+  background-color: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  gap: 2px;
+}
+
+.seg-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.seg-btn:hover {
+  color: var(--ink);
+}
+
+.seg-btn[aria-pressed="true"] {
+  background-color: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 2px rgba(22, 34, 41, 0.08);
+}
+
+.svg-frame {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background-color: #fbfaf7;
+  border: 1px solid var(--rule);
+  padding: var(--space-4);
+}
+
+.svg-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 680px;
+}
+
+.figure-caption {
+  margin-top: var(--space-4);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.figure-caption strong {
+  color: var(--ink);
+}
+
+/* Diagram SVG state toggling */
+.diag-layer {
+  transition: opacity var(--dur-med) var(--ease);
+}
+
+.diag-layer.is-dim {
+  opacity: 0.2;
+}
+
+/* Inline work-plan table */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+  margin-top: var(--space-6);
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  text-align: left;
+}
+
+table.data-table th {
+  padding: var(--space-4) var(--space-5);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background-color: var(--surface-2);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+table.data-table td {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+table.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+table.data-table td.period-cell {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Checks & contribution list */
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plain-list li {
+  position: relative;
+  padding: var(--space-3) 0 var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.plain-list li:last-child {
+  border-bottom: none;
+}
+
+.plain-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 21px;
+  width: 8px;
+  height: 2px;
+  background-color: var(--accent);
+}
+
+/* References */
+.ref-list {
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ref-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ref-item:last-child {
+  border-bottom: none;
+}
+
+.ref-num {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+
+.ref-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.ref-meta {
+  display: inline-block;
+  margin-left: var(--space-2);
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding: var(--space-10) 0 var(--space-12);
+  margin-top: var(--space-12);
+}
+
+.footer-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-6);
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+/* Slide presentation mode bar (progressive enhancement) */
+.present-dock {
+  position: fixed;
+  bottom: var(--space-5);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  display: none;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--ink);
+  color: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(22, 34, 41, 0.22);
+  font-size: 13.5px;
+}
+
+body.present-mode .present-dock {
+  display: inline-flex;
+}
+
+.present-dock button {
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: var(--surface);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.present-dock button:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.present-dock button:focus-visible {
+  outline: 2px solid var(--surface);
+  outline-offset: 2px;
+}
+
+.present-count {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.85);
+  font-variant-numeric: tabular-nums;
+  padding: 0 var(--space-2);
+}
+
+body.present-mode .page-main > section {
+  display: none;
+}
+
+body.present-mode .page-main > section.is-active-slide {
+  display: block;
+  min-height: calc(100svh - var(--nav-height) - 88px);
+  border-top: none;
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-20);
+}
+
+body.present-mode .section-hero.is-active-slide {
+  display: flex;
+}
+
+body.present-mode .site-footer {
+  display: none;
+}
+
+/* Gentle entrance (visible by default without JS) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 420ms var(--ease), transform 420ms var(--ease);
+  }
+  .reveal-ready.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Print stylesheet */
+@media print {
+  .site-header, .progress-track, .present-dock, .seg-control, .header-actions {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    font-size: 11pt;
+  }
+  .section {
+    padding: 20pt 0;
+    break-inside: avoid-page;
+  }
+  .figure-card, .eq-card, .rq-item, .meta-sheet {
+    break-inside: avoid;
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-layout,
+  .split-grid,
+  .split-grid-wide,
+  .rq-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  .section-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+  .nav-links {
+    display: none;
+  }
+  .section {
+    padding: var(--space-12) 0;
+  }
+  .section-hero {
+    min-height: auto;
+    padding: var(--space-10) 0 var(--space-12);
+  }
+}
+
+@media (max-width: 560px) {
+  .site-header-inner,
+  .page-main,
+  .footer-inner {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+  .eq-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .eq-formula {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+  :root{--font-display:Georgia,serif;--font-mono:"Courier New",monospace;--font-sans:Arial,sans-serif;--container-max:1200px}
+@media screen{
+:root{--paper:#090909;--surface:#101010;--surface-2:#191818;--surface-code:#161515;--rule:#333131;--rule-strong:#625958;--ink:#f5f1ec;--ink-secondary:#cec9c4;--ink-muted:#ada7a3;--accent:#ff5663;--accent-hover:#ff9298;--accent-soft:#261417;--accent-line:#803239;--focal:#ff7079;--focal-soft:#261417;--focal-line:#873940}
+.site-header{background:#090909f5}
+.btn-primary{background:#ff4958;color:#090909;font-weight:bold}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-index:100;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' width='170' height='170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E")}
+}
+.word{font:700 26px var(--font-mono);letter-spacing:-2px;color:var(--ink)}
+.word span,.hero-title span,.hero-title i,.arrow,.weeks small,.cost strong{color:var(--accent)}
+.hero-layout{grid-template-columns:1.22fr 1fr;align-items:center;gap:0}
+.hero-title{font-size:clamp(44px,5.3vw,76px);letter-spacing:-.055em;line-height:1.01}
+.hero-title i{font-weight:400}
+.hero-subtitle{font:16px/1.6 var(--font-mono);max-width:53ch}
+.doc-tag,.meta-key,.nav-links a,.btn,.seg-btn,.section-title,.figure-heading{font-family:var(--font-mono)}
+.doc-tag,.meta-key{text-transform:uppercase;font-size:12px;letter-spacing:.09em}
+.btn,.figure-card,.meta-sheet,.eq-card,.rq-item,.seg-control,.seg-btn{border-radius:3px}
+.btn:active{transform:scale(.96)}
+.hero-layout>*,.section *{min-width:0}
+.art{position:relative}
+canvas{width:100%;display:block;aspect-ratio:1}
+#motion{position:absolute;right:0;bottom:0;background:none;border:none;color:var(--ink-muted);font:12px var(--font-mono);cursor:pointer;padding:9px}
+#motion:hover{color:var(--accent)}
+.meta-sheet{margin-top:42px;display:grid;grid-template-columns:1fr 1.35fr .85fr;gap:24px;padding:25px 0;background:none;border:none;border-block:1px solid var(--rule);box-shadow:none}
+.meta-sheet .meta-row{padding:0;margin:0;border:0}
+.meta-val{font-size:16px}
+.hero-reaction{margin-top:20px}
+.section-title{font-size:clamp(26px,3.2vw,43px);letter-spacing:-.05em}
+.graphic{padding:24px 0;text-align:center}
+.flow,.sum,.weeks{display:flex;align-items:center;gap:16px}
+.column,.flow>.block,.sum>.block,.weeks li{flex:1}
+.column{display:grid;gap:10px}
+.block{padding:17px 8px;border:1px solid var(--rule-strong);background:var(--paper)}
+.block.hot{border-color:var(--accent);background:var(--accent-soft)}
+.optional{border-style:dashed}
+.block small,.weeks small{display:block;font:13px/1.5 var(--font-mono);margin-top:6px}
+.arrow,.sum span{font:26px var(--font-mono)}
+.volume .flow,.den{margin:18px 0}
+.loss{color:var(--accent);margin-bottom:0}
+.den{padding-top:18px;border-top:2px solid var(--ink)}
+.weeks{list-style:none;text-align:left;padding:0;align-items:stretch}
+.weeks li{border-top:2px solid var(--accent);padding:15px 0;position:relative}
+.weeks li:before{content:"";position:absolute;top:-6px;background:var(--accent);width:10px;height:10px;transform:rotate(45deg);left:1px}
+.weeks b{display:block;margin:8px 0}
+.seg-control,.figure-bar,.eq-card-header,.hero-reaction{flex-wrap:wrap}
+.eq-formula,.table-wrap{max-width:100%;overflow:auto}
+.eq-formula math{width:max-content;margin:auto}
+.eq-body{overflow:auto}
+.ref-text{overflow-wrap:anywhere}
+.present-dock{background:var(--surface);border:1px solid var(--rule-strong);max-width:98vw}
+.present-dock button,#slideCount{color:var(--ink)}
+.present-dock button:disabled{opacity:.4}
+@media(max-width:980px){.nav-links{display:none}.hero-layout,.meta-sheet{grid-template-columns:1fr}.art{max-width:420px;width:100%;margin:auto}.hero-title{font-size:clamp(31px,8.5vw,68px)}}
+@media(max-width:720px){
+.flow,.sum,.weeks{flex-direction:column;gap:9px}
+.flow>div,.sum>div{width:100%}.arrow{transform:rotate(90deg)}
+.weeks li{padding:8px 0}.hero-subtitle{font-size:14px}
+.figure-card,.eq-card{padding:14px}.seg-btn{font-size:12px;padding:8px}.seg-control{display:flex}
+.header-actions{gap:6px}.btn{font-size:12px;padding:9px}.site-header-inner{gap:6px}
+.eq-formula{font-size:16px}.hero-reaction{display:grid;grid-template-columns:1fr}
+.present-dock{gap:4px;padding:6px}.present-dock button{padding:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+@keyframes arrive{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.hero-title,.hero-subtitle,.hero-actions,.is-visible .block,.is-visible .weeks li,.is-active-slide .section-head{animation:arrive .55s ease-out backwards}
+.hero-subtitle,.weeks li:nth-child(2){animation-delay:.1s}
+.hero-actions,.weeks li:nth-child(3){animation-delay:.2s}
+.weeks li:nth-child(4){animation-delay:.3s}
+.nav-links a:hover{text-decoration:underline wavy var(--accent);text-underline-offset:6px}
+}
+@media print{
+.art,.hero-actions,.var-strip,.var-desc,.present-dock,.seg-control{display:none!important}
+body.present-mode .page-main>section,.hero-layout{display:block!important}
+.section{padding:12px 0;min-height:0!important}
+.hero-title{font-size:38px}
+.reveal-ready,.block,.weeks li{opacity:1!important;animation:none!important;transform:none!important}
+.figure-card,.eq-card,table{break-inside:avoid}
+.eq-formula{font-size:14px;overflow:visible}
+}
+.eq-formula math+math{margin-top:14px}
+@media(max-width:600px){
+.data-table,.data-table tbody,.data-table tr,.data-table td{display:block;width:100%;min-width:0;white-space:normal}
+.data-table thead{position:absolute;clip-path:inset(100%);width:1px}
+.data-table td:first-child{color:var(--accent);font-weight:bold}
+.data-table td:last-child:before{content:"Milestone · ";font-weight:bold}
+.eq-formula math{font-size:clamp(13px,4vw,17px)}
+.eq-body{padding-inline:0}
+}
+@media print{
+.site-footer,.var-detail{display:none!important}
+.section{break-inside:auto}
+.section-head,h3{break-after:avoid}
+body{line-height:1.35}
+}
+@media screen {
+  html, .eq-formula, .table-wrap { scrollbar-width: none; }
+  html::-webkit-scrollbar, .eq-formula::-webkit-scrollbar, .table-wrap::-webkit-scrollbar { display:none; }
+  .eq-body { overflow:visible; }
+  .eq-formula { min-width:0; overflow-x:auto; overflow-y:hidden; padding-block:10px; }
+  .eq-formula math { margin-inline:auto; }
+  .eq-formula:focus-visible { outline:1px solid var(--accent); outline-offset:3px; }
+  .progress-bar { background:linear-gradient(90deg,#ce1c39,#ff7079); border-radius:0 2px 2px 0; }
+}
+.boundary,.plot svg{display:block;width:100%;font:12px var(--font-mono);fill:var(--ink-secondary);overflow:visible}
+.boundary{max-width:680px;margin:26px auto;font:13px var(--font-sans)}
+.boundary .red{fill:var(--accent)}
+.plot{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:6%;align-items:center;padding:22px 12px}
+.axis,.readout{font:14px/1.5 var(--font-mono);color:var(--ink-secondary)}
+.axis{text-align:center}
+.readout output{display:block;font:clamp(40px,5vw,74px)/1.2 Georgia,serif;color:var(--accent);letter-spacing:-.04em}
+.readout small{letter-spacing:.1em;color:var(--ink-muted)}
+.readout label{display:block;margin-top:24px}
+.readout input{display:block;width:100%;margin:6px 0;accent-color:var(--accent);cursor:pointer;height:28px}
+.figure-card{position:relative}
+@media(max-width:760px){.plot{grid-template-columns:1fr;gap:20px;padding:10px 0}.readout label{margin-top:12px}.boundary{font-size:14px}}
+@media screen and (prefers-reduced-motion:no-preference){
+.story .trace{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))}
+.story .beat{opacity:calc(.18 + var(--step,1)*.82);translate:0 calc(14px * (1 - var(--step,1)))}
+.story .probe{opacity:var(--mark,1)}
+.story .figure-card:before{content:"";position:absolute;top:-1px;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(var(--progress,1));transform-origin:left}
+.story .arrow{display:inline-block;color:var(--accent)}
+.story .weeks li{animation:none}
+}
+@media print{.readout input{display:none}.plot{grid-template-columns:2fr 1fr}.boundary{max-width:470px}}
+</style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="#overview">
+        <span class="word">Al<span>–</span>Cl</span>      </a>
+
+      <nav class="nav-links" aria-label="Proposal sections">
+        <a href="#overview">Overview</a>
+        <a href="#proposal">Proposal</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#economics">Economics</a>
+        <a href="#workplan">Work plan</a>
+        <a href="#references">References</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-quiet" id="presentToggle" aria-pressed="false" title="Step through sections as slides (Shortcut: P)">Present</button>
+        <button type="button" class="btn btn-primary" id="printBtn">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" id="pageMain">
+
+    <!-- ==================== 00 / TITLE & OVERVIEW ==================== -->
+    <section class="section section-hero" id="overview" data-slide-title="Title & Overview">
+      <div class="hero-layout">
+        <div>
+          <span class="doc-tag">Research proposal &nbsp; / &nbsp; July 2027</span>
+<h1 class="hero-title">Aluminium<span>–</span>Chlorine<br><i>Thermochemical<br>Cycle</i></h1>
+<p class="hero-subtitle">How much energy does it take to produce hydrogen and aluminium together? We propose a four-week study of energy, exergy and cost at IIT Guwahati.</p>          <div class="hero-actions">
+            <a class="btn btn-primary" href="#methodology">Methodology ↓</a>
+            <a class="btn" href="#workplan">Work plan ↘</a>
+          </div>
+        </div>
+
+        <div class="art"><canvas width="900" height="900" aria-hidden="true"></canvas><button id="motion" type="button">Ⅱ Pause motion</button></div>
+</div><aside class="meta-sheet" aria-label="Proposal details">
+          <div class="meta-row">
+            <span class="meta-key">Proposed supervisor</span>
+            <span class="meta-val">Dr. Farrukh Khalid</span>
+            <span class="meta-val-sub">School of Energy Science and Engineering, IIT Guwahati</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Submitted by</span>
+            <span class="meta-val">Arshad Alom Ahmed, Nishanta Bayan, Raunak Gogoi</span>
+            <span class="meta-val-sub">B.Tech. Mechanical Engineering, DUIET, Dibrugarh University</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Proposed internship period</span>
+            <span class="meta-val">Four weeks in July 2027</span>
+            <span class="meta-val-sub">Computational modelling in Python</span>
+          </div>
+        </aside>
+
+      <div class="hero-reaction" aria-label="Overall water-splitting reaction">
+        <p class="hero-reaction-caption"><strong>Overall water-splitting conversion</strong> when all intermediate compounds are regenerated (excludes external aluminium-bearing feed in co-production):</p>
+        <div class="eq-formula" tabindex="0" style="flex:0 0 auto; font-size:1.25rem;">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
+            <mn>2</mn><mspace width="0.16em"/><msub><mi mathvariant="normal">H</mi><mn>2</mn></msub><mi mathvariant="normal">O</mi>
+            <mspace width="0.5em"/><mo>⟶</mo><mspace width="0.5em"/>
+            <mn>2</mn><mspace width="0.16em"/><msub><mi mathvariant="normal">H</mi><mn>2</mn></msub>
+            <mo>+</mo>
+            <msub><mi mathvariant="normal">O</mi><mn>2</mn></msub>
+          </math>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 01 / RESEARCH PROPOSAL ==================== -->
+    <section class="section" id="proposal" data-slide-title="Research Proposal">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <div>
+          <h2 class="section-title">Research proposal</h2>
+          <p class="section-lead">We propose to build a reproducible Python model of the aluminium–chlorine (Al–Cl) cycle to identify where useful energy is lost and how co-produced aluminium shapes hydrogen cost.</p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <h3 class="subsection-title">Background</h3>
+          <p>A thermochemical water-splitting cycle uses a sequence of reactions to split water into hydrogen and oxygen when all intermediate compounds are regenerated. Hybrid cycles also use electricity.</p>
+          <p>For a process that exports aluminium alongside hydrogen, the analysis must also account for the aluminium-bearing feed, any recycled material and all net products.</p>
+          <p>Yadav and Khalid studied the thermodynamics of a hybrid Al–Cl cycle <a href="#ref-1">[1]</a> and later evaluated the economics of hydrogen and aluminium co-production <a href="#ref-2">[2]</a>. We will use the first study to guide the thermodynamic model and the second to define cost scenarios, checking where the two process designs differ before combining any data.</p>
+        </div>
+
+        <div>
+          <h3 class="subsection-title">Scope</h3>
+          <p>Our priority is an Al–Cl model that reproduces a published reference case and tests how key assumptions affect the outputs.</p>
+          <div class="callout-note">
+            <strong>Included:</strong> Steady-state mass, energy and exergy balances; sensitivity testing over operating and economic ranges; and, if published data and time permit, a consistent Cu–Cl comparison and constrained optimisation.
+            <br><br>
+            <strong>Excluded:</strong> Laboratory experiments, experimental validation and detailed reactor design.
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-10);">
+        <h3 class="subsection-title">Research questions</h3>
+        <div class="rq-grid">
+          <div class="rq-item">
+            <span class="rq-id">RQ1</span>
+            <p class="rq-text">Which Al–Cl step destroys the most exergy under the published reference conditions?</p>
+          </div>
+          <div class="rq-item">
+            <span class="rq-id">RQ2</span>
+            <p class="rq-text">How do heat demand, electricity use and peak temperature compare with a six-step copper–chlorine (Cu–Cl) cycle <a href="#ref-3">[3]</a> on a consistent basis?</p>
+          </div>
+          <div class="rq-item">
+            <span class="rq-id">RQ3</span>
+            <p class="rq-text">How do electricity prices, plant utilisation and aluminium sales revenue affect the levelised cost of hydrogen?</p>
+          </div>
+          <div class="rq-item">
+            <span class="rq-id">RQ4</span>
+            <p class="rq-text">Which operating parameters have the largest effect on energy use or cost over the ranges studied?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIAGRAM 1: STUDY ARCHITECTURE -->
+      <figure class="figure-card" id="fig-architecture">
+        <div class="figure-bar">
+          <div>
+            <h3 class="figure-heading">Figure 1 — Computational study workflow and data sources</h3>
+            <p class="figure-sub">Inputs from published literature feed a single documented Python model that answers RQ1–RQ4.</p>
+          </div>
+        </div>
+
+        <div class="graphic"><div class="flow"><div class="column"><div class="block "><b>Cycle design [1]</b><small>Reactions and states</small></div><div class="block "><b>NIST WebBook</b><small>Property data</small></div><div class="block "><b>Cost study [2]</b><small>Economic inputs</small></div></div><span class="arrow" aria-hidden="true">→</span><div class="block hot"><b>Python model</b><small>Mass, energy and exergy balances · Cost calculations</small></div><span class="arrow" aria-hidden="true">→</span><div class="column"><div class="block "><b>Exergy destruction</b><small>Rank process steps</small></div><div class="block optional"><b>Cu–Cl comparison [3]</b><small>Optional benchmark</small></div><div class="block "><b>Hydrogen cost</b><small>Sensitivity to inputs</small></div></div></div></div>
+
+        <figcaption class="figure-caption">
+          <strong>Model assumptions:</strong> Dashed border on the Cu–Cl benchmark indicates scope conditional on published data compatibility and available time. Process differences between [1] and [2] are reconciled before combining any parameters.
+        </figcaption>
+      </figure>
+<figure class="figure-card" id="boundary"><div class="figure-bar"><div><h3 class="figure-heading">Figure 2 — What crosses the process boundary?</h3><p class="figure-sub">Follow external inputs, internal recycling and the two saleable products.</p></div></div>
+
+<svg class="boundary" viewBox="0 0 440 278" role="img" aria-label="Heat, electricity, water and aluminium-bearing feed enter the process. Intermediates recirculate inside the boundary. Hydrogen, aluminium and residual streams leave.">
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--accent)" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="128" y="52" width="184" height="194" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-dasharray="4 5"/>
+<g text-anchor="middle"><text x="220" y="17">Heat + electricity</text><text x="52" y="93">Water</text>
+<text x="52" y="168">Al-bearing</text><text x="52" y="184">feed</text>
+<text x="220" y="81">Al–Cl process</text><text x="220" y="144">Recycled</text><text x="220" y="161">intermediates</text>
+<text x="382" y="93">Hydrogen</text><text x="382" y="160">Aluminium</text><text x="382" y="212">Residual</text><text x="382" y="228">streams</text>
+<text x="220" y="267" class="red">System boundary</text></g>
+<g fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#tip)">
+<path class="trace" pathLength="1" d="M220 25V60"/><path class="trace" pathLength="1" d="M80 89H144"/><path class="trace" pathLength="1" d="M92 174H144"/>
+<path class="trace" pathLength="1" d="M158 147C158 84 278 84 282 147"/><path class="trace" pathLength="1" d="M282 155C282 218 162 218 158 155"/>
+<path class="trace" pathLength="1" d="M296 89H342"/><path class="trace" pathLength="1" d="M296 156H342"/><path class="trace" pathLength="1" d="M296 216H342"/>
+</g></svg>
+<figcaption class="figure-caption">Internal recycle streams cancel in the overall material balance. The diagram groups streams by role. Arrow widths do not represent quantities.</figcaption></figure>
+    </section>
+
+    <!-- ==================== 02 / PROPOSED METHODOLOGY ==================== -->
+    <section class="section" id="methodology" data-slide-title="Thermodynamic Methodology">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <div>
+          <h2 class="section-title">Energy and exergy balances</h2>
+          <p class="section-lead">Each process step <em>k</em> is modelled at steady state with negligible kinetic and potential energy changes, using a consistent reference environment (<em>T</em><sub>0</sub>, <em>p</em><sub>0</sub>).</p>
+        </div>
+      </div>
+
+      <!-- DIAGRAM 2: INTERACTIVE CONTROL VOLUME -->
+      <figure class="figure-card" id="fig-cv">
+        <div class="figure-bar">
+          <div>
+            <h3 class="figure-heading">Figure 3 — Control volume for a steady-state step <em>k</em></h3>
+            <p class="figure-sub">Heat entering the system and work leaving it are taken as positive.</p>
+          </div>
+          <div class="seg-control" role="group" aria-label="Highlight balance terms">
+            <button type="button" class="seg-btn" data-cv-mode="all" aria-pressed="true">All flows</button>
+            <button type="button" class="seg-btn" data-cv-mode="energy" aria-pressed="false">Energy (Eq. 1)</button>
+            <button type="button" class="seg-btn" data-cv-mode="exergy" aria-pressed="false">Exergy (Eq. 2)</button>
+          </div>
+        </div>
+
+        <div class="graphic"><div class="volume" aria-live="polite"><div class="heat">Heat in · Q̇<sub>k,j</sub> ↓</div><div class="flow"><div class="block stream"><b>Inlet streams</b><small>Mass flow × stream enthalpy</small></div><span class="arrow" aria-hidden="true">→</span><div class="block hot"><b>Process step k</b><small>Steady state</small></div><span class="arrow" aria-hidden="true">→</span><div class="block stream"><b>Outlet streams</b><small>Mass flow × stream enthalpy</small></div></div><div>↓ Work out · Ẇ<sub>k</sub></div><p class="loss">Within the step, exergy destruction equals T₀ × entropy generation rate.</p></div></div>
+
+        <figcaption class="figure-caption">
+          <strong>Closure rule:</strong> Mass and energy closure are verified for every step, and any negative exergy destruction (<em>Ė</em><sub>D,k</sub> &lt; 0) is investigated before ranking steps.
+        </figcaption>
+      </figure>
+
+      <!-- EQUATION 1 -->
+      <div class="eq-card">
+        <div class="eq-card-header">
+          <h3 class="eq-title">Steady-state energy balance for step <em>k</em></h3>
+          <span class="eq-ref">First law · common formation-enthalpy basis</span>
+        </div>
+        <div class="eq-body">
+          <div class="eq-formula" tabindex="0">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+              <msub><mover><mi>Q</mi><mo>˙</mo></mover><mi>k</mi></msub>
+              <mo>−</mo>
+              <msub><mover><mi>W</mi><mo>˙</mo></mover><mi>k</mi></msub>
+              <mo>=</mo>
+              <munder>
+                <mo>∑</mo>
+                <mtext>out</mtext>
+              </munder>
+              <msub><mover><mi>m</mi><mo>˙</mo></mover><mi>i</mi></msub>
+              <msub><mi>h</mi><mi>i</mi></msub>
+              <mo>−</mo>
+              <munder>
+                <mo>∑</mo>
+                <mtext>in</mtext>
+              </munder>
+              <msub><mover><mi>m</mi><mo>˙</mo></mover><mi>i</mi></msub>
+              <msub><mi>h</mi><mi>i</mi></msub>
+            </math>
+          </div>
+          <span class="eq-num">(1)</span>
+        </div>
+        <div class="eq-notes">
+          Stream enthalpies include formation enthalpies on a common reference basis. 
+          <div class="var-strip" data-group="eq1">
+            <button type="button" class="var-btn" data-desc="Net rate of heat entering step k (positive into the control volume, kW)." aria-pressed="false">Q̇<sub>k</sub></button>
+            <button type="button" class="var-btn" data-desc="Net rate of work leaving step k (positive out; electrical input is negative, kW)." aria-pressed="false">Ẇ<sub>k</sub></button>
+            <button type="button" class="var-btn" data-desc="Mass flow rate of stream i crossing the control volume boundary (kg/s)." aria-pressed="false">ṁ<sub>i</sub></button>
+            <button type="button" class="var-btn" data-desc="Specific enthalpy of stream i including formation enthalpy on a common reference basis (kJ/kg)." aria-pressed="false">h<sub>i</sub></button>
+          </div>
+          <div class="var-detail" id="desc-eq1" role="status">Select any symbol above to view its definition and sign convention.</div>
+        </div>
+      </div>
+
+      <!-- EQUATION 2 -->
+      <div class="eq-card">
+        <div class="eq-card-header">
+          <h3 class="eq-title">Exergy balance and destruction rate</h3>
+          <span class="eq-ref">Second law · Gouy–Stodola theorem</span>
+        </div>
+        <div class="eq-body">
+          <div class="eq-formula" tabindex="0">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+              <msub><mover><mi>E</mi><mo>˙</mo></mover><mrow><mi>D</mi><mo>,</mo><mi>k</mi></mrow></msub>
+              <mo>=</mo>
+              <munder><mo>∑</mo><mi>j</mi></munder>
+              <mrow>
+                <mo>(</mo>
+                <mn>1</mn>
+                <mo>−</mo>
+                <mfrac><msub><mi>T</mi><mn>0</mn></msub><msub><mi>T</mi><mi>j</mi></msub></mfrac>
+                <mo>)</mo>
+              </mrow>
+              <msub><mover><mi>Q</mi><mo>˙</mo></mover><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub>
+              <mo>−</mo>
+              <msub><mover><mi>W</mi><mo>˙</mo></mover><mi>k</mi></msub>
+              </math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mo>+</mo>
+              <munder><mo>∑</mo><mtext>in</mtext></munder>
+              <msub><mover><mi>m</mi><mo>˙</mo></mover><mi>i</mi></msub>
+              <msub><mi>e</mi><mi>i</mi></msub>
+              <mo>−</mo>
+              <munder><mo>∑</mo><mtext>out</mtext></munder>
+              <msub><mover><mi>m</mi><mo>˙</mo></mover><mi>i</mi></msub>
+              <msub><mi>e</mi><mi>i</mi></msub>
+              </math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mo>=</mo>
+              <msub><mi>T</mi><mn>0</mn></msub>
+              <msub><mover><mi>S</mi><mo>˙</mo></mover><mrow><mtext>gen</mtext><mo>,</mo><mi>k</mi></mrow></msub>
+              <mo>≥</mo>
+              <mn>0</mn>
+            </math>
+          </div>
+          <span class="eq-num">(2)</span>
+        </div>
+        <div class="eq-notes">
+          Specific stream exergy is
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
+            <mi>e</mi><mo>=</mo><mo>(</mo><mi>h</mi><mo>−</mo><msub><mi>h</mi><mn>0</mn></msub><mo>)</mo>
+            <mo>−</mo><msub><mi>T</mi><mn>0</mn></msub><mo>(</mo><mi>s</mi><mo>−</mo><msub><mi>s</mi><mn>0</mn></msub><mo>)</mo>
+            <mo>+</mo><msup><mi>e</mi><mtext>ch</mtext></msup>
+          </math>,
+          where the first two terms capture physical exergy at fixed composition and <em>e</em><sup>ch</sup> includes chemical and mixing contributions.
+          <div class="var-strip" data-group="eq2">
+            <button type="button" class="var-btn" data-desc="Reference (dead-state) environment temperature and pressure used to evaluate physical and chemical exergy (K, Pa)." aria-pressed="false">T<sub>0</sub>, p<sub>0</sub></button>
+            <button type="button" class="var-btn" data-desc="Absolute boundary temperature for each heat transfer interaction j crossing the step k boundary (K)." aria-pressed="false">T<sub>j</sub></button>
+            <button type="button" class="var-btn" data-desc="Exergy destruction rate in step k; equals T₀ times entropy generation rate Ṡ_gen,k and must be non-negative (kW)." aria-pressed="false">Ė<sub>D,k</sub></button>
+            <button type="button" class="var-btn" data-desc="Chemical and mixing exergy contribution added to physical exergy at fixed composition (kJ/kg)." aria-pressed="false">e<sup>ch</sup></button>
+          </div>
+          <div class="var-detail" id="desc-eq2" role="status">Select any symbol above to view its definition and role in Eq. (2).</div>
+        </div>
+      </div>
+
+      <figure class="figure-card" id="thermal"><div class="figure-bar"><div><h3 class="figure-heading">Figure 4 — How much of the heat can do work?</h3><p class="figure-sub">Explore the heat-transfer term in Eq. (2) with a reference temperature of 300 K.</p></div></div>
+
+ <div class="plot"><div><div class="axis">Exergy as a share of heat</div>
+ <svg viewBox="0 0 406 220" role="img" aria-label="Exergy as a share of heat against Boundary temperature (K). The maximum work fraction is 1 − T₀/T. Both temperatures are absolute. This theoretical limit describes a heat transfer, not the efficiency of the whole cycle."><path d="M38 186.0H378" stroke="var(--rule-strong)"/><text x="28" y="190.0" text-anchor="end">0%</text><path d="M38 147.25H378" stroke="var(--rule-strong)"/><text x="28" y="151.25" text-anchor="end">20%</text><path d="M38 108.5H378" stroke="var(--rule-strong)"/><text x="28" y="112.5" text-anchor="end">40%</text><path d="M38 69.75H378" stroke="var(--rule-strong)"/><text x="28" y="73.75" text-anchor="end">60%</text><path d="M38 31.0H378" stroke="var(--rule-strong)"/><text x="28" y="35.0" text-anchor="end">80%</text><text x="38.0" y="207" text-anchor="middle">300</text><text x="151.33333333333331" y="207" text-anchor="middle">600</text><text x="264.66666666666663" y="207" text-anchor="middle">900</text><text x="378.0" y="207" text-anchor="middle">1200</text>
+ <path class="trace" fill="none" stroke="var(--accent)" stroke-width="2.8" pathLength="1" d="M38.00 186.00 L38.38 185.36 L38.76 184.72 L39.13 184.08 L39.51 183.45 L39.89 182.82 L40.27 182.20 L40.64 181.58 L41.02 180.97 L41.40 180.36 L41.78 179.75 L42.16 179.15 L42.53 178.55 L42.91 177.95 L43.29 177.36 L43.67 176.77 L44.04 176.19 L44.42 175.61 L44.80 175.03 L45.18 174.46 L45.56 173.89 L45.93 173.32 L46.31 172.76 L46.69 172.20 L47.07 171.65 L47.44 171.10 L47.82 170.55 L48.20 170.00 L48.58 169.46 L48.96 168.92 L49.33 168.39 L49.71 167.85 L50.09 167.33 L50.47 166.80 L50.84 166.28 L51.22 165.76 L51.60 165.24 L51.98 164.73 L52.36 164.22 L52.73 163.71 L53.11 163.21 L53.49 162.70 L53.87 162.21 L54.24 161.71 L54.62 161.22 L55.00 160.73 L55.38 160.24 L55.76 159.76 L56.13 159.28 L56.51 158.80 L56.89 158.32 L57.27 157.85 L57.64 157.38 L58.02 156.91 L58.40 156.44 L58.78 155.98 L59.16 155.52 L59.53 155.07 L59.91 154.61 L60.29 154.16 L60.67 153.71 L61.04 153.26 L61.42 152.82 L61.80 152.37 L62.18 151.93 L62.56 151.50 L62.93 151.06 L63.31 150.63 L63.69 150.20 L64.07 149.77 L64.44 149.34 L64.82 148.92 L65.20 148.50 L65.58 148.08 L65.96 147.66 L66.33 147.25 L66.71 146.84 L67.09 146.43 L67.47 146.02 L67.84 145.61 L68.22 145.21 L68.60 144.81 L68.98 144.41 L69.36 144.01 L69.73 143.62 L70.11 143.22 L70.49 142.83 L70.87 142.44 L71.24 142.06 L71.62 141.67 L72.00 141.29 L72.38 140.91 L72.76 140.53 L73.13 140.15 L73.51 139.78 L73.89 139.40 L74.27 139.03 L74.64 138.66 L75.02 138.29 L75.40 137.93 L75.78 137.56 L76.16 137.20 L76.53 136.84 L76.91 136.48 L77.29 136.12 L77.67 135.77 L78.04 135.42 L78.42 135.06 L78.80 134.71 L79.18 134.36 L79.56 134.02 L79.93 133.67 L80.31 133.33 L80.69 132.99 L81.07 132.65 L81.44 132.31 L81.82 131.97 L82.20 131.64 L82.58 131.31 L82.96 130.97 L83.33 130.64 L83.71 130.31 L84.09 129.99 L84.47 129.66 L84.84 129.34 L85.22 129.01 L85.60 128.69 L85.98 128.37 L86.36 128.06 L86.73 127.74 L87.11 127.42 L87.49 127.11 L87.87 126.80 L88.24 126.49 L88.62 126.18 L89.00 125.87 L89.38 125.56 L89.76 125.26 L90.13 124.96 L90.51 124.65 L90.89 124.35 L91.27 124.05 L91.64 123.75 L92.02 123.46 L92.40 123.16 L92.78 122.87 L93.16 122.58 L93.53 122.28 L93.91 121.99 L94.29 121.70 L94.67 121.42 L95.04 121.13 L95.42 120.85 L95.80 120.56 L96.18 120.28 L96.56 120.00 L96.93 119.72 L97.31 119.44 L97.69 119.16 L98.07 118.88 L98.44 118.61 L98.82 118.33 L99.20 118.06 L99.58 117.79 L99.96 117.52 L100.33 117.25 L100.71 116.98 L101.09 116.71 L101.47 116.45 L101.84 116.18 L102.22 115.92 L102.60 115.66 L102.98 115.40 L103.36 115.14 L103.73 114.88 L104.11 114.62 L104.49 114.36 L104.87 114.11 L105.24 113.85 L105.62 113.60 L106.00 113.34 L106.38 113.09 L106.76 112.84 L107.13 112.59 L107.51 112.34 L107.89 112.10 L108.27 111.85 L108.64 111.60 L109.02 111.36 L109.40 111.12 L109.78 110.87 L110.16 110.63 L110.53 110.39 L110.91 110.15 L111.29 109.91 L111.67 109.67 L112.04 109.44 L112.42 109.20 L112.80 108.97 L113.18 108.73 L113.56 108.50 L113.93 108.27 L114.31 108.04 L114.69 107.81 L115.07 107.58 L115.44 107.35 L115.82 107.12 L116.20 106.89 L116.58 106.67 L116.96 106.44 L117.33 106.22 L117.71 106.00 L118.09 105.78 L118.47 105.55 L118.84 105.33 L119.22 105.11 L119.60 104.90 L119.98 104.68 L120.36 104.46 L120.73 104.24 L121.11 104.03 L121.49 103.81 L121.87 103.60 L122.24 103.39 L122.62 103.18 L123.00 102.96 L123.38 102.75 L123.76 102.54 L124.13 102.34 L124.51 102.13 L124.89 101.92 L125.27 101.71 L125.64 101.51 L126.02 101.30 L126.40 101.10 L126.78 100.89 L127.16 100.69 L127.53 100.49 L127.91 100.29 L128.29 100.09 L128.67 99.89 L129.04 99.69 L129.42 99.49 L129.80 99.29 L130.18 99.10 L130.56 98.90 L130.93 98.71 L131.31 98.51 L131.69 98.32 L132.07 98.12 L132.44 97.93 L132.82 97.74 L133.20 97.55 L133.58 97.36 L133.96 97.17 L134.33 96.98 L134.71 96.79 L135.09 96.60 L135.47 96.42 L135.84 96.23 L136.22 96.04 L136.60 95.86 L136.98 95.68 L137.36 95.49 L137.73 95.31 L138.11 95.13 L138.49 94.94 L138.87 94.76 L139.24 94.58 L139.62 94.40 L140.00 94.22 L140.38 94.05 L140.76 93.87 L141.13 93.69 L141.51 93.51 L141.89 93.34 L142.27 93.16 L142.64 92.99 L143.02 92.81 L143.40 92.64 L143.78 92.47 L144.16 92.29 L144.53 92.12 L144.91 91.95 L145.29 91.78 L145.67 91.61 L146.04 91.44 L146.42 91.27 L146.80 91.10 L147.18 90.93 L147.56 90.77 L147.93 90.60 L148.31 90.43 L148.69 90.27 L149.07 90.10 L149.44 89.94 L149.82 89.78 L150.20 89.61 L150.58 89.45 L150.96 89.29 L151.33 89.12 L151.71 88.96 L152.09 88.80 L152.47 88.64 L152.84 88.48 L153.22 88.32 L153.60 88.17 L153.98 88.01 L154.36 87.85 L154.73 87.69 L155.11 87.54 L155.49 87.38 L155.87 87.23 L156.24 87.07 L156.62 86.92 L157.00 86.76 L157.38 86.61 L157.76 86.46 L158.13 86.30 L158.51 86.15 L158.89 86.00 L159.27 85.85 L159.64 85.70 L160.02 85.55 L160.40 85.40 L160.78 85.25 L161.16 85.10 L161.53 84.95 L161.91 84.81 L162.29 84.66 L162.67 84.51 L163.04 84.37 L163.42 84.22 L163.80 84.07 L164.18 83.93 L164.56 83.79 L164.93 83.64 L165.31 83.50 L165.69 83.36 L166.07 83.21 L166.44 83.07 L166.82 82.93 L167.20 82.79 L167.58 82.65 L167.96 82.51 L168.33 82.37 L168.71 82.23 L169.09 82.09 L169.47 81.95 L169.84 81.81 L170.22 81.67 L170.60 81.54 L170.98 81.40 L171.36 81.26 L171.73 81.13 L172.11 80.99 L172.49 80.86 L172.87 80.72 L173.24 80.59 L173.62 80.45 L174.00 80.32 L174.38 80.18 L174.76 80.05 L175.13 79.92 L175.51 79.79 L175.89 79.66 L176.27 79.52 L176.64 79.39 L177.02 79.26 L177.40 79.13 L177.78 79.00 L178.16 78.87 L178.53 78.75 L178.91 78.62 L179.29 78.49 L179.67 78.36 L180.04 78.23 L180.42 78.11 L180.80 77.98 L181.18 77.85 L181.56 77.73 L181.93 77.60 L182.31 77.48 L182.69 77.35 L183.07 77.23 L183.44 77.10 L183.82 76.98 L184.20 76.86 L184.58 76.73 L184.96 76.61 L185.33 76.49 L185.71 76.37 L186.09 76.25 L186.47 76.12 L186.84 76.00 L187.22 75.88 L187.60 75.76 L187.98 75.64 L188.36 75.52 L188.73 75.40 L189.11 75.29 L189.49 75.17 L189.87 75.05 L190.24 74.93 L190.62 74.81 L191.00 74.70 L191.38 74.58 L191.76 74.46 L192.13 74.35 L192.51 74.23 L192.89 74.12 L193.27 74.00 L193.64 73.89 L194.02 73.77 L194.40 73.66 L194.78 73.54 L195.16 73.43 L195.53 73.32 L195.91 73.20 L196.29 73.09 L196.67 72.98 L197.04 72.87 L197.42 72.76 L197.80 72.64 L198.18 72.53 L198.56 72.42 L198.93 72.31 L199.31 72.20 L199.69 72.09 L200.07 71.98 L200.44 71.87 L200.82 71.76 L201.20 71.66 L201.58 71.55 L201.96 71.44 L202.33 71.33 L202.71 71.22 L203.09 71.12 L203.47 71.01 L203.84 70.90 L204.22 70.80 L204.60 70.69 L204.98 70.59 L205.36 70.48 L205.73 70.38 L206.11 70.27 L206.49 70.17 L206.87 70.06 L207.24 69.96 L207.62 69.85 L208.00 69.75 L208.38 69.65 L208.76 69.54 L209.13 69.44 L209.51 69.34 L209.89 69.24 L210.27 69.13 L210.64 69.03 L211.02 68.93 L211.40 68.83 L211.78 68.73 L212.16 68.63 L212.53 68.53 L212.91 68.43 L213.29 68.33 L213.67 68.23 L214.04 68.13 L214.42 68.03 L214.80 67.93 L215.18 67.84 L215.56 67.74 L215.93 67.64 L216.31 67.54 L216.69 67.44 L217.07 67.35 L217.44 67.25 L217.82 67.15 L218.20 67.06 L218.58 66.96 L218.96 66.86 L219.33 66.77 L219.71 66.67 L220.09 66.58 L220.47 66.48 L220.84 66.39 L221.22 66.29 L221.60 66.20 L221.98 66.11 L222.36 66.01 L222.73 65.92 L223.11 65.83 L223.49 65.73 L223.87 65.64 L224.24 65.55 L224.62 65.46 L225.00 65.36 L225.38 65.27 L225.76 65.18 L226.13 65.09 L226.51 65.00 L226.89 64.91 L227.27 64.82 L227.64 64.73 L228.02 64.63 L228.40 64.54 L228.78 64.45 L229.16 64.37 L229.53 64.28 L229.91 64.19 L230.29 64.10 L230.67 64.01 L231.04 63.92 L231.42 63.83 L231.80 63.74 L232.18 63.66 L232.56 63.57 L232.93 63.48 L233.31 63.39 L233.69 63.31 L234.07 63.22 L234.44 63.13 L234.82 63.05 L235.20 62.96 L235.58 62.88 L235.96 62.79 L236.33 62.70 L236.71 62.62 L237.09 62.53 L237.47 62.45 L237.84 62.36 L238.22 62.28 L238.60 62.20 L238.98 62.11 L239.36 62.03 L239.73 61.94 L240.11 61.86 L240.49 61.78 L240.87 61.69 L241.24 61.61 L241.62 61.53 L242.00 61.45 L242.38 61.36 L242.76 61.28 L243.13 61.20 L243.51 61.12 L243.89 61.04 L244.27 60.96 L244.64 60.87 L245.02 60.79 L245.40 60.71 L245.78 60.63 L246.16 60.55 L246.53 60.47 L246.91 60.39 L247.29 60.31 L247.67 60.23 L248.04 60.15 L248.42 60.07 L248.80 59.99 L249.18 59.92 L249.56 59.84 L249.93 59.76 L250.31 59.68 L250.69 59.60 L251.07 59.52 L251.44 59.45 L251.82 59.37 L252.20 59.29 L252.58 59.21 L252.96 59.14 L253.33 59.06 L253.71 58.98 L254.09 58.91 L254.47 58.83 L254.84 58.75 L255.22 58.68 L255.60 58.60 L255.98 58.53 L256.36 58.45 L256.73 58.38 L257.11 58.30 L257.49 58.23 L257.87 58.15 L258.24 58.08 L258.62 58.00 L259.00 57.93 L259.38 57.85 L259.76 57.78 L260.13 57.71 L260.51 57.63 L260.89 57.56 L261.27 57.49 L261.64 57.41 L262.02 57.34 L262.40 57.27 L262.78 57.19 L263.16 57.12 L263.53 57.05 L263.91 56.98 L264.29 56.91 L264.67 56.83 L265.04 56.76 L265.42 56.69 L265.80 56.62 L266.18 56.55 L266.56 56.48 L266.93 56.41 L267.31 56.33 L267.69 56.26 L268.07 56.19 L268.44 56.12 L268.82 56.05 L269.20 55.98 L269.58 55.91 L269.96 55.84 L270.33 55.77 L270.71 55.71 L271.09 55.64 L271.47 55.57 L271.84 55.50 L272.22 55.43 L272.60 55.36 L272.98 55.29 L273.36 55.22 L273.73 55.16 L274.11 55.09 L274.49 55.02 L274.87 54.95 L275.24 54.88 L275.62 54.82 L276.00 54.75 L276.38 54.68 L276.76 54.62 L277.13 54.55 L277.51 54.48 L277.89 54.42 L278.27 54.35 L278.64 54.28 L279.02 54.22 L279.40 54.15 L279.78 54.09 L280.16 54.02 L280.53 53.95 L280.91 53.89 L281.29 53.82 L281.67 53.76 L282.04 53.69 L282.42 53.63 L282.80 53.56 L283.18 53.50 L283.56 53.43 L283.93 53.37 L284.31 53.31 L284.69 53.24 L285.07 53.18 L285.44 53.11 L285.82 53.05 L286.20 52.99 L286.58 52.92 L286.96 52.86 L287.33 52.80 L287.71 52.73 L288.09 52.67 L288.47 52.61 L288.84 52.55 L289.22 52.48 L289.60 52.42 L289.98 52.36 L290.36 52.30 L290.73 52.23 L291.11 52.17 L291.49 52.11 L291.87 52.05 L292.24 51.99 L292.62 51.93 L293.00 51.87 L293.38 51.80 L293.76 51.74 L294.13 51.68 L294.51 51.62 L294.89 51.56 L295.27 51.50 L295.64 51.44 L296.02 51.38 L296.40 51.32 L296.78 51.26 L297.16 51.20 L297.53 51.14 L297.91 51.08 L298.29 51.02 L298.67 50.96 L299.04 50.90 L299.42 50.84 L299.80 50.78 L300.18 50.73 L300.56 50.67 L300.93 50.61 L301.31 50.55 L301.69 50.49 L302.07 50.43 L302.44 50.38 L302.82 50.32 L303.20 50.26 L303.58 50.20 L303.96 50.14 L304.33 50.09 L304.71 50.03 L305.09 49.97 L305.47 49.91 L305.84 49.86 L306.22 49.80 L306.60 49.74 L306.98 49.69 L307.36 49.63 L307.73 49.57 L308.11 49.52 L308.49 49.46 L308.87 49.40 L309.24 49.35 L309.62 49.29 L310.00 49.24 L310.38 49.18 L310.76 49.12 L311.13 49.07 L311.51 49.01 L311.89 48.96 L312.27 48.90 L312.64 48.85 L313.02 48.79 L313.40 48.74 L313.78 48.68 L314.16 48.63 L314.53 48.57 L314.91 48.52 L315.29 48.46 L315.67 48.41 L316.04 48.36 L316.42 48.30 L316.80 48.25 L317.18 48.19 L317.56 48.14 L317.93 48.09 L318.31 48.03 L318.69 47.98 L319.07 47.93 L319.44 47.87 L319.82 47.82 L320.20 47.77 L320.58 47.71 L320.96 47.66 L321.33 47.61 L321.71 47.55 L322.09 47.50 L322.47 47.45 L322.84 47.40 L323.22 47.34 L323.60 47.29 L323.98 47.24 L324.36 47.19 L324.73 47.14 L325.11 47.08 L325.49 47.03 L325.87 46.98 L326.24 46.93 L326.62 46.88 L327.00 46.83 L327.38 46.78 L327.76 46.73 L328.13 46.67 L328.51 46.62 L328.89 46.57 L329.27 46.52 L329.64 46.47 L330.02 46.42 L330.40 46.37 L330.78 46.32 L331.16 46.27 L331.53 46.22 L331.91 46.17 L332.29 46.12 L332.67 46.07 L333.04 46.02 L333.42 45.97 L333.80 45.92 L334.18 45.87 L334.56 45.82 L334.93 45.77 L335.31 45.72 L335.69 45.67 L336.07 45.62 L336.44 45.58 L336.82 45.53 L337.20 45.48 L337.58 45.43 L337.96 45.38 L338.33 45.33 L338.71 45.28 L339.09 45.24 L339.47 45.19 L339.84 45.14 L340.22 45.09 L340.60 45.04 L340.98 45.00 L341.36 44.95 L341.73 44.90 L342.11 44.85 L342.49 44.80 L342.87 44.76 L343.24 44.71 L343.62 44.66 L344.00 44.61 L344.38 44.57 L344.76 44.52 L345.13 44.47 L345.51 44.43 L345.89 44.38 L346.27 44.33 L346.64 44.29 L347.02 44.24 L347.40 44.19 L347.78 44.15 L348.16 44.10 L348.53 44.05 L348.91 44.01 L349.29 43.96 L349.67 43.92 L350.04 43.87 L350.42 43.82 L350.80 43.78 L351.18 43.73 L351.56 43.69 L351.93 43.64 L352.31 43.60 L352.69 43.55 L353.07 43.51 L353.44 43.46 L353.82 43.42 L354.20 43.37 L354.58 43.33 L354.96 43.28 L355.33 43.24 L355.71 43.19 L356.09 43.15 L356.47 43.10 L356.84 43.06 L357.22 43.01 L357.60 42.97 L357.98 42.93 L358.36 42.88 L358.73 42.84 L359.11 42.79 L359.49 42.75 L359.87 42.71 L360.24 42.66 L360.62 42.62 L361.00 42.57 L361.38 42.53 L361.76 42.49 L362.13 42.44 L362.51 42.40 L362.89 42.36 L363.27 42.31 L363.64 42.27 L364.02 42.23 L364.40 42.19 L364.78 42.14 L365.16 42.10 L365.53 42.06 L365.91 42.01 L366.29 41.97 L366.67 41.93 L367.04 41.89 L367.42 41.84 L367.80 41.80 L368.18 41.76 L368.56 41.72 L368.93 41.68 L369.31 41.63 L369.69 41.59 L370.07 41.55 L370.44 41.51 L370.82 41.47 L371.20 41.43 L371.58 41.38 L371.96 41.34 L372.33 41.30 L372.71 41.26 L373.09 41.22 L373.47 41.18 L373.84 41.14 L374.22 41.09 L374.60 41.05 L374.98 41.01 L375.36 40.97 L375.73 40.93 L376.11 40.89 L376.49 40.85 L376.87 40.81 L377.24 40.77 L377.62 40.73 L378.00 40.69"/>
+ <g class="probe"><path stroke="var(--ink-muted)" stroke-dasharray="3 4" d="M0 0V100"/><circle r="6" stroke="var(--surface)" stroke-width="2" fill="var(--accent)"/></g></svg>
+ <div class="axis">Boundary temperature (K)</div></div>
+ <div class="readout"><small>ILLUSTRATIVE MODEL</small><output for="thermal-range"></output><div class="metric">of heat available as work</div>
+ <label for="thermal-range">Boundary temperature (K)</label><input type="range" min="300" max="1200" step="10" value="600" id="thermal-range"><strong></strong></div></div>
+<figcaption class="figure-caption">The maximum work fraction is 1 − T₀/T. Both temperatures are absolute. This theoretical limit describes a heat transfer, not the efficiency of the whole cycle.</figcaption></figure>
+      <div class="split-grid-wide" style="margin-top: var(--space-8); align-items: center;">
+        <div>
+          <h3 class="subsection-title">Comparing cycles consistently</h3>
+          <p>For water splitting where heat and electricity are the only external energy inputs, hydrogen efficiency is evaluated on a higher heating value (HHV) basis, excluding internally recovered heat from external demand.</p>
+          <p>For co-production, we report heat, electricity, net feed consumption and aluminium output <strong>per kilogram of hydrogen</strong>. Exergy efficiencies are compared only where useful products, resource inputs and reference states are defined consistently.</p>
+        </div>
+
+        <div class="eq-card" style="margin: 0;">
+          <div class="eq-card-header">
+            <h3 class="eq-title">Hydrogen energy efficiency (HHV)</h3>
+            <span class="eq-ref">Water-splitting basis</span>
+          </div>
+          <div class="eq-body">
+            <div class="eq-formula" tabindex="0">
+              <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                <msub><mi>η</mi><mtext>en</mtext></msub>
+                <mo>=</mo>
+                <mfrac>
+                  <mrow>
+                    <msub><mover><mi>m</mi><mo>˙</mo></mover><msub><mi mathvariant="normal">H</mi><mn>2</mn></msub></msub>
+                    <mspace width="0.16em"/>
+                    <msub><mtext>HHV</mtext><msub><mi mathvariant="normal">H</mi><mn>2</mn></msub></msub>
+                  </mrow>
+                  <mrow>
+                    <msub><mover><mi>Q</mi><mo>˙</mo></mover><mtext>supplied</mtext></msub>
+                    <mo>+</mo>
+                    <msub><mover><mi>W</mi><mo>˙</mo></mover><mtext>elec,in</mtext></msub>
+                  </mrow>
+                </mfrac>
+              </math>
+            </div>
+            <span class="eq-num">(3)</span>
+          </div>
+          <div class="eq-notes">
+            Internally recovered heat is excluded from <em>Q̇</em><sub>supplied</sub> so heat integration is not double-counted.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 / ECONOMICS & LCOH ==================== -->
+    <section class="section" id="economics" data-slide-title="Cost of Hydrogen (LCOH)">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <div>
+          <h2 class="section-title">Cost of hydrogen</h2>
+          <p class="section-lead">Capital expenditure is annualised using the capital recovery factor (CRF). Annual revenue from saleable aluminium is deducted once, and results are reported both with and without the credit.</p>
+        </div>
+      </div>
+
+      <!-- EQUATION 4 -->
+      <div class="eq-card">
+        <div class="eq-card-header">
+          <h3 class="eq-title">Levelised cost of hydrogen and capital recovery factor</h3>
+          <span class="eq-ref">Common currency and price year</span>
+        </div>
+        <div class="eq-body">
+          <div class="eq-formula" tabindex="0">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+              <mtext>LCOH</mtext>
+              <mo>=</mo>
+              <mfrac>
+                <mrow>
+                  <mi>K</mi><mspace width="0.12em"/><mtext>CRF</mtext>
+                  <mo>+</mo>
+                  <msub><mi>C</mi><mtext>op</mtext></msub>
+                  <mo>−</mo>
+                  <msub><mi>R</mi><mtext>Al</mtext></msub>
+                </mrow>
+                <mrow>
+                  <mo>(</mo><mn>8760</mn><mspace width="0.18em"/><mtext>h/yr</mtext><mo>)</mo>
+                  <mspace width="0.14em"/><mi>f</mi><mspace width="0.14em"/>
+                  <msub><mover><mi>m</mi><mo>˙</mo></mover><mrow><msub><mi mathvariant="normal">H</mi><mn>2</mn></msub><mo>,</mo><mtext>rated</mtext></mrow></msub>
+                </mrow>
+              </mfrac>
+              </math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+              <mtext>CRF</mtext>
+              <mo>=</mo>
+              <mfrac>
+                <mrow><mi>i</mi><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mi>n</mi></msup></mrow>
+                <mrow><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow>
+              </mfrac>
+            </math>
+          </div>
+          <span class="eq-num">(4)</span>
+        </div>
+        <div class="eq-notes">
+          Variable costs and aluminium sales scale with annual production. At a zero discount rate, CRF equals 1/n. The capacity factor must be greater than zero and at most one. 
+          <div class="var-strip" data-group="eq4">
+            <button type="button" class="var-btn" data-desc="Total capital expenditure (CAPEX) annualised over the plant lifetime n using CRF." aria-pressed="false">K</button>
+            <button type="button" class="var-btn" data-desc="Discount rate (i) and plant operating lifetime in years (n) used to calculate CRF." aria-pressed="false">i, n</button>
+            <button type="button" class="var-btn" data-desc="Annual operating costs covering utilities, feedstock and maintenance." aria-pressed="false">C<sub>op</sub></button>
+            <button type="button" class="var-btn" data-desc="Annual revenue from saleable co-produced aluminium, deducted once (set to zero for H₂-only reporting)." aria-pressed="false">R<sub>Al</sub></button>
+            <button type="button" class="var-btn" data-desc="Plant capacity factor (dimensionless fraction of 8760 h/yr)." aria-pressed="false">f</button>
+            <button type="button" class="var-btn" data-desc="Rated hydrogen production flow rate (kg/h)." aria-pressed="false">ṁ<sub>H₂,rated</sub></button>
+          </div>
+          <div class="var-detail" id="desc-eq4" role="status">Select any symbol above to view its definition and accounting rule.</div>
+        </div>
+      </div>
+
+      <!-- DIAGRAM 3: CONCEPTUAL LCOH ACCOUNTING FLOW -->
+      <figure class="figure-card" id="fig-lcoh">
+        <div class="figure-bar">
+          <div>
+            <h3 class="figure-heading">Figure 5 — How hydrogen cost is calculated</h3>
+            <p class="figure-sub">Toggle to compare hydrogen-only cost allocation against co-production credit deduction (symbolic, no assumed values).</p>
+          </div>
+          <div class="seg-control" role="group" aria-label="Aluminium credit toggle">
+            <button type="button" class="seg-btn" data-lcoh-mode="with" aria-pressed="true">With Al credit</button>
+            <button type="button" class="seg-btn" data-lcoh-mode="without" aria-pressed="false">Without Al credit</button>
+          </div>
+        </div>
+
+        <div class="graphic"><div class="cost" aria-live="polite"><div class="sum"><div class="block "><b>Annualised capital</b><small>K × CRF</small></div><span>+</span><div class="block "><b>Operating costs</b><small>Annual expenditure</small></div><span class="credit">−</span><div class="block credit hot"><b>Aluminium revenue</b><small>Annual sales credit</small></div></div><div class="den">Annual hydrogen output &nbsp; · &nbsp; 8,760 h/year × capacity factor × rated flow (kg/h)</div><strong id="result">= Net cost per kg of H₂</strong></div></div>
+
+        <figcaption class="figure-caption">
+          <strong>Reporting rule:</strong> Costs are reported per kilogram of hydrogen in a common currency and price year, showing both the net-of-credit co-production case and the uncredited baseline (<em>R</em><sub>Al</sub> = 0).
+        </figcaption>
+      </figure>
+<figure class="figure-card" id="capacity"><div class="figure-bar"><div><h3 class="figure-heading">Figure 6 — Plant utilisation and fixed cost</h3><p class="figure-sub">Hold annual fixed costs and rated hydrogen flow constant. Change the capacity factor to see how fixed costs spread across production.</p></div></div>
+
+ <div class="plot"><div><div class="axis">Fixed cost per kg relative to full output</div>
+ <svg viewBox="0 0 406 220" role="img" aria-label="Fixed cost per kg relative to full output against Capacity factor (%). The multiplier is 1/f, where f is the capacity factor expressed as a fraction. It applies only to the fixed portion of Eq. (4). Variable costs and aluminium revenue are excluded."><path d="M38 186.0H378" stroke="var(--rule-strong)"/><text x="28" y="190.0" text-anchor="end">1×</text><path d="M38 147.25H378" stroke="var(--rule-strong)"/><text x="28" y="151.25" text-anchor="end">2×</text><path d="M38 108.5H378" stroke="var(--rule-strong)"/><text x="28" y="112.5" text-anchor="end">3×</text><path d="M38 69.75H378" stroke="var(--rule-strong)"/><text x="28" y="73.75" text-anchor="end">4×</text><path d="M38 31.0H378" stroke="var(--rule-strong)"/><text x="28" y="35.0" text-anchor="end">5×</text><text x="38.0" y="207" text-anchor="middle">20</text><text x="123.0" y="207" text-anchor="middle">40</text><text x="208.0" y="207" text-anchor="middle">60</text><text x="293.0" y="207" text-anchor="middle">80</text><text x="378.0" y="207" text-anchor="middle">100</text>
+ <path class="trace" fill="none" stroke="var(--accent)" stroke-width="2.8" pathLength="1" d="M38.00 31.00 L42.25 40.23 L46.50 48.61 L50.75 56.27 L55.00 63.29 L59.25 69.75 L63.50 75.71 L67.75 81.23 L72.00 86.36 L76.25 91.13 L80.50 95.58 L84.75 99.75 L89.00 103.66 L93.25 107.33 L97.50 110.78 L101.75 114.04 L106.00 117.11 L110.25 120.02 L114.50 122.78 L118.75 125.39 L123.00 127.88 L127.25 130.24 L131.50 132.49 L135.75 134.63 L140.00 136.68 L144.25 138.64 L148.50 140.51 L152.75 142.30 L157.00 144.02 L161.25 145.67 L165.50 147.25 L169.75 148.77 L174.00 150.23 L178.25 151.64 L182.50 152.99 L186.75 154.30 L191.00 155.55 L195.25 156.77 L199.50 157.94 L203.75 159.07 L208.00 160.17 L212.25 161.23 L216.50 162.25 L220.75 163.24 L225.00 164.20 L229.25 165.13 L233.50 166.04 L237.75 166.91 L242.00 167.76 L246.25 168.59 L250.50 169.39 L254.75 170.17 L259.00 170.93 L263.25 171.67 L267.50 172.39 L271.75 173.08 L276.00 173.76 L280.25 174.43 L284.50 175.07 L288.75 175.70 L293.00 176.31 L297.25 176.91 L301.50 177.49 L305.75 178.06 L310.00 178.62 L314.25 179.16 L318.50 179.69 L322.75 180.21 L327.00 180.72 L331.25 181.21 L335.50 181.69 L339.75 182.17 L344.00 182.63 L348.25 183.08 L352.50 183.53 L356.75 183.96 L361.00 184.39 L365.25 184.80 L369.50 185.21 L373.75 185.61 L378.00 186.00"/>
+ <g class="probe"><path stroke="var(--ink-muted)" stroke-dasharray="3 4" d="M0 0V100"/><circle r="6" stroke="var(--surface)" stroke-width="2" fill="var(--accent)"/></g></svg>
+ <div class="axis">Capacity factor (%)</div></div>
+ <div class="readout"><small>ILLUSTRATIVE MODEL</small><output for="capacity-range"></output><div class="metric">the fixed cost per kg at full output</div>
+ <label for="capacity-range">Capacity factor (%)</label><input type="range" min="20" max="100" step="1" value="50" id="capacity-range"><strong></strong></div></div>
+<figcaption class="figure-caption">The multiplier is 1/f, where f is the capacity factor expressed as a fraction. It applies only to the fixed portion of Eq. (4). Variable costs and aluminium revenue are excluded.</figcaption></figure>
+    </section>
+
+    <!-- ==================== 04 / WORK PLAN ==================== -->
+    <section class="section" id="workplan" data-slide-title="July 2027 Work Plan">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <div>
+          <h2 class="section-title">Work plan for July 2027</h2>
+          <p class="section-lead">Responsibility is divided across the three students for the Al–Cl model, Cu–Cl benchmark and cost analysis. All calculations are cross-checked and the report is written jointly.</p>
+        </div>
+      </div>
+
+      <!-- DIAGRAM 4: FOUR-WEEK TIMELINE -->
+      <figure class="figure-card" id="fig-timeline">
+        <div class="figure-bar">
+          <div>
+            <h3 class="figure-heading">Figure 7 — Four-week execution schedule (July 2027)</h3>
+            <p class="figure-sub">From published inputs to reproducible deliverables.</p>
+          </div>
+        </div>
+
+        <div class="graphic"><ol class="weeks"><li><small>WEEK 01</small><b>Define scope</b>Process diagram and input data</li><li><small>WEEK 02</small><b>Build the model</b>Balances and baseline checks</li><li><small>WEEK 03</small><b>Test sensitivity</b>Exergy and cost plots</li><li><small>WEEK 04</small><b>Report findings</b>Code, report and presentation</li></ol></div>
+      </figure>
+
+      <!-- Structured table from research.tex -->
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 112px;">Period</th>
+              <th>Activities</th>
+              <th style="width: 34%;">Milestone</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="period-cell">Week 1</td>
+              <td>Review the full papers, agree on the system boundary and record reaction data, units and assumptions.</td>
+              <td>Process diagram and input table with sources.</td>
+            </tr>
+            <tr>
+              <td class="period-cell">Week 2</td>
+              <td>Implement the balances and compare the baseline with published results.</td>
+              <td>Working Python model and a record of discrepancies.</td>
+            </tr>
+            <tr>
+              <td class="period-cell">Week 3</td>
+              <td>Calculate costs, vary key inputs and compare the cycles where data allow.</td>
+              <td>Exergy breakdown and cost sensitivity plots.</td>
+            </tr>
+            <tr>
+              <td class="period-cell">Week 4</td>
+              <td>Check the calculations, document the code and present the findings.</td>
+              <td>Technical report, code and presentation figures.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-grid" style="margin-top: var(--space-10);">
+        <div>
+          <h3 class="subsection-title">Data and quality checks</h3>
+          <ul class="plain-list">
+            <li>Implemented using Python, NumPy, SciPy, pandas and Matplotlib.</li>
+            <li>Thermodynamic properties sourced from the <a href="https://webbook.nist.gov/chemistry/" target="_blank" rel="noopener noreferrer">NIST Chemistry WebBook</a> where available, checking temperature range and phase of each correlation.</li>
+            <li>Published inputs distinguished clearly from estimates, with missing data flagged explicitly.</li>
+            <li>One-at-a-time sensitivity sweeps around the baseline, followed by combined scenarios.</li>
+            <li>Scrap purity included only if the process uses scrap and data support a link between purity and yield; any optimisation respects documented operating limits.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="subsection-title">Expected contribution</h3>
+          <ul class="plain-list">
+            <li>Identify which conclusions hold across tested scenarios and which depend on uncertain inputs.</li>
+            <li>Deliver a documented Python script, structured input data and instructions to reproduce every figure.</li>
+            <li>Use comparisons with published results strictly as consistency checks.</li>
+            <li>Keep experimental validation explicitly outside the project scope.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05 / REFERENCES ==================== -->
+    <section class="section" id="references" data-slide-title="References">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <div>
+          <h2 class="section-title">References</h2>
+          <p class="section-lead">Primary literature informing the thermodynamic model, technoeconomic scenarios and six-step cycle benchmark.</p>
+        </div>
+      </div>
+
+      <ol class="ref-list">
+        <li class="ref-item" id="ref-1">
+          <span class="ref-num">[1]</span>
+          <div class="ref-text">
+            V. Yadav and F. Khalid, “A thermodynamics perspective on a novel aluminium-chlorine (Al–Cl) hybrid thermochemical cycle for hydrogen production,” <em>International Journal of Hydrogen Energy</em>, vol. 143, pp. 420–428, 2025.
+            <span class="ref-meta"><a href="https://doi.org/10.1016/j.ijhydene.2025.01.084" target="_blank" rel="noopener noreferrer">doi:10.1016/j.ijhydene.2025.01.084</a></span>
+          </div>
+        </li>
+        <li class="ref-item" id="ref-2">
+          <span class="ref-num">[2]</span>
+          <div class="ref-text">
+            V. Yadav and F. Khalid, “Technoeconomic evaluation of Al–Cl electro thermochemical cycle for co-production of hydrogen and aluminium,” <em>International Journal of Hydrogen Energy</em>, vol. 219, art. 153967, 2026.
+            <span class="ref-meta"><a href="https://doi.org/10.1016/j.ijhydene.2026.153967" target="_blank" rel="noopener noreferrer">doi:10.1016/j.ijhydene.2026.153967</a></span>
+          </div>
+        </li>
+        <li class="ref-item" id="ref-3">
+          <span class="ref-num">[3]</span>
+          <div class="ref-text">
+            S. V. Sutar <em>et al.</em>, “Hydrogen production using hybrid six-step copper-chlorine thermochemical cycle: Energy and exergy analyses,” <em>International Journal of Hydrogen Energy</em>, vol. 49, pp. 1478–1489, 2024.
+            <span class="ref-meta"><a href="https://www.sciencedirect.com/science/article/pii/S0360319923051777" target="_blank" rel="noopener noreferrer">ScienceDirect</a></span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Arshad Alom Ahmed, Nishanta Bayan, Raunak Gogoi</strong> — DUIET, Dibrugarh University
+      </div>
+      <div>
+        Proposed supervisor: Dr. Farrukh Khalid, School of Energy Science and Engineering, IIT Guwahati
+      </div>
+    </div>
+  </footer>
+
+  <!-- Presentation mode dock (keyboard: ← / → / Space / Esc) -->
+  <div class="present-dock" id="presentDock" role="region" aria-label="Presentation controls">
+    <button type="button" id="prevSlideBtn" aria-label="Previous section">Prev</button>
+    <span class="present-count" id="slideCount">1 / 6</span>
+    <button type="button" id="nextSlideBtn" aria-label="Next section">Next</button>
+    <button type="button" id="exitPresentBtn" aria-label="Exit presentation mode">Exit</button>
+  </div>
+
+  <script>
+    (() => {
+      // 1. Reading progress bar
+      const progressBar = document.getElementById("progressBar");
+      const updateProgress = () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+        progressBar.style.transform = `scaleX(${pct})`;
+      };
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      // 2. Active nav link tracking
+      const sections = Array.from(document.querySelectorAll("#pageMain > section"));
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+      if ("IntersectionObserver" in window) {
+        const navObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                const id = entry.target.id;
+                navLinks.forEach((link) => {
+                  link.setAttribute("aria-current", link.getAttribute("href") === `#${id}` ? "true" : "false");
+                });
+              }
+            }
+          },
+          { rootMargin: "-30% 0px -60% 0px" }
+        );
+        sections.forEach((sec) => navObserver.observe(sec));
+      }
+
+      // 3. Control volume diagram mode switch
+      const cvBtns = Array.from(document.querySelectorAll("[data-cv-mode]"));
+      const volume=document.querySelector('.volume');
+      cvBtns.forEach(btn=>btn.onclick=()=>{
+        cvBtns.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+        const mode=btn.dataset.cvMode;
+        volume.querySelector('.heat').textContent=mode==='energy'?'Heat in · Q̇(k,j) ↓':mode==='exergy'?'Heat exergy · (1 − T₀/T(j)) × Q̇(k,j) ↓':'Heat in · Q̇(k,j) ↓';
+        volume.querySelectorAll('.stream small').forEach(el=>el.textContent='Mass flow × '+(mode==='energy'?'specific enthalpy':mode==='exergy'?'specific exergy':'specific enthalpy or exergy'));
+        volume.querySelector('.loss').hidden=mode==='energy';
+      });
+      cvBtns[0].click();
+      const credits=[...document.querySelectorAll('[data-lcoh-mode]')];
+      credits.forEach(btn=>btn.onclick=()=>{
+        credits.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+        const net=btn.dataset.lcohMode==='with';
+        document.querySelectorAll('.credit').forEach(el=>el.hidden=!net);
+        document.querySelector('#result').textContent=net?'= Net cost per kg of H₂':'= Cost per kg of H₂ before aluminium credit';
+      });
+      // 5. Equation symbol inspector
+      document.querySelectorAll(".var-strip").forEach((strip) => {
+        const group = strip.getAttribute("data-group");
+        const detail = document.getElementById(`desc-${group}`);
+        const buttons = Array.from(strip.querySelectorAll(".var-btn"));
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const wasActive = btn.getAttribute("aria-pressed") === "true";
+            buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+            if (!wasActive) {
+              btn.setAttribute("aria-pressed", "true");
+              detail.textContent = btn.getAttribute("data-desc");
+            } else {
+              detail.textContent = "Select any symbol above to view its definition and role.";
+            }
+          });
+        });
+      });
+
+      // 6. Print button
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+      // 7. Presentation mode (step through sections with keyboard)
+      const presentToggle = document.getElementById("presentToggle");
+      const exitBtn = document.getElementById("exitPresentBtn");
+      const prevBtn = document.getElementById("prevSlideBtn");
+      const nextBtn = document.getElementById("nextSlideBtn");
+      const slideCount = document.getElementById("slideCount");
+      let activeIdx = 0;
+
+      const setSlide = (idx) => {
+        activeIdx = Math.max(0, Math.min(sections.length - 1, idx));
+        sections.forEach((s, i) => s.classList.toggle("is-active-slide", i === activeIdx));
+        prevBtn.disabled=activeIdx===0;nextBtn.disabled=activeIdx===sections.length-1;slideCount.textContent = `${activeIdx + 1} / ${sections.length}`;
+        window.scrollTo({ top: 0, behavior: "instant" });
+      };
+
+      const togglePresent = (force) => {
+        const on = typeof force === "boolean" ? force : !document.body.classList.contains("present-mode");
+        const start=sections.findLastIndex(s=>s.getBoundingClientRect().top<180);document.body.classList.toggle("present-mode", on);
+        presentToggle.setAttribute("aria-pressed", String(on));
+        presentToggle.textContent = on ? "Exit slides" : "Present";
+        if (on) {
+          setSlide(Math.max(0,start));
+        } else {
+          sections.forEach((s) => s.classList.remove("is-active-slide")); sections[activeIdx].scrollIntoView({behavior:"instant"});
+        }
+      };
+
+      presentToggle.addEventListener("click", () => togglePresent());
+      exitBtn.addEventListener("click", () => togglePresent(false));
+      prevBtn.addEventListener("click", () => setSlide(activeIdx - 1));
+      nextBtn.addEventListener("click", () => setSlide(activeIdx + 1));
+
+      window.addEventListener("keydown", (e) => {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+        if (e.ctrlKey||e.metaKey||e.altKey||(tag==="button"&&e.key===" ")) return;
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (e.key === "p" || e.key === "P") {
+          togglePresent();
+          return;
+        }
+        if (!document.body.classList.contains("present-mode")) return;
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+          e.preventDefault();
+          setSlide(activeIdx + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          setSlide(activeIdx - 1);
+        } else if (e.key === "Escape") {
+          togglePresent(false);
+        }
+      });
+
+      // 8. Gentle progressive reveal on scroll (visible by default without JS)
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduceMotion && "IntersectionObserver" in window) {
+        const cards = Array.from(document.querySelectorAll(".eq-card, .rq-item"));
+        const revObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -40px 0px", threshold: 0.05 }
+        );
+        cards.forEach((c) => {
+          c.classList.add("reveal-ready");
+          revObserver.observe(c);
+        });
+      }
+// Plot the two analytical relationships using the same scales as the SVG axes.
+const figures=[...document.querySelectorAll('figure.figure-card')];
+for(const plot of document.querySelectorAll('.plot')){
+ const input=plot.querySelector('input'),thermal=input.id==='thermal-range';
+ function update(){
+  const v=Number(input.value),result=thermal?100*(1-300/v):100/v;
+  const x=38+340*(v-input.min)/(input.max-input.min);
+  const y=186-155*(thermal?result/80:(result-1)/4);
+  const marker=plot.querySelector('.probe');
+  marker.setAttribute('transform','translate('+x+' '+y+')');
+  marker.querySelector('path').setAttribute('d','M0 0V'+(186-y));
+  plot.querySelector('output').textContent=result.toFixed(thermal?1:2)+(thermal?'%':'×');
+  plot.querySelector('strong').textContent=v+(thermal?' K':'%');
+ }
+ input.addEventListener('input',update);update();
+}
+const clamp=n=>Math.max(0,Math.min(n,1));
+const scenes=figures.map(el=>({
+ el,parts:[...el.querySelectorAll('.block,.arrow,.heat,.loss,.sum span,.den,#result,.weeks li,.readout')],lines:[...el.querySelectorAll('.trace')]
+}));
+for(const s of scenes)s.parts.forEach(p=>p.classList.add('beat'));
+const motionPref=matchMedia('(prefers-reduced-motion: reduce)');
+let tick=0;
+function paintFigures(){
+ tick=0;
+ document.documentElement.classList.toggle('story',!stopped&&!motionPref.matches);
+ if(stopped||motionPref.matches)return;
+ const height=innerHeight;
+ for(const {el,parts,lines} of scenes){
+  const r=el.getBoundingClientRect();
+  if(!r.height||r.bottom<0||r.top>height+50)continue;
+  const full=el.matches(':focus-within')||document.body.classList.contains('present-mode');
+  const progress=full?1:clamp((height*.98-r.top)/(height*.67));
+  el.style.setProperty('--progress',progress);
+  parts.forEach((p,i)=>{
+   const local=clamp((height*.99-p.getBoundingClientRect().top)/(height*.27));
+   const phase=clamp((progress-.48*i/parts.length)*2.6);
+   p.style.setProperty('--step',full?1:Math.min(local,phase));
+  });
+  lines.forEach((line,i)=>{
+   const phase=clamp((progress-.58*i/lines.length)/(lines.length===1?.94:.36));
+   line.style.setProperty('--draw',phase);
+  });
+  el.style.setProperty('--mark',clamp((progress-.83)*9));
+ }
+}
+function schedule(){if(!tick)tick=requestAnimationFrame(paintFigures)}
+for(const type of ['scroll','resize','focusin','focusout','click','load'])window.addEventListener(type,schedule,{passive:true});
+motionPref.addEventListener('change',()=>{stopped=motionPref.matches;restart();schedule()});
+schedule();
+
+const art=document.querySelector('canvas'),ctx=art.getContext('2d'),control=document.querySelector('#motion');
+let stopped=reduceMotion,visible=true,t=0,last=0,frame,tilt=0,aim=0;
+const dots=[];
+for(let a=0;a<210;a++)for(let b=0;b<32;b++){
+ const u=a*Math.PI/105,v=b*Math.PI/16+u*3,r=205+82*Math.cos(3*u)+43*Math.cos(v);
+ dots.push([r*Math.cos(2*u),r*Math.sin(2*u),125*Math.sin(3*u)+43*Math.sin(v),b%8===0]);
+}
+function draw(now){
+ if(last&&!stopped)t+=Math.min(50,now-last)*.00021;
+ last=now;tilt+=(aim-tilt)*.06;
+ const angle=.47+.3*Math.sin(t*1.5)+tilt,cs=Math.cos(angle),sn=Math.sin(angle),c=Math.cos(t),d=Math.sin(t);
+ ctx.clearRect(0,0,900,900);
+ for(const [x,y,z,pale] of dots){
+  const yy=y*cs-z*sn,zz=z*cs+y*sn,k=1000/(1050-zz),size=(pale?3.4:2.65)*k;
+  ctx.globalAlpha=Math.min(1,.13+.87*(zz+350)/660);
+  ctx.fillStyle=pale?'#fff2e9':zz>60?'#ff5263':'#f01c37';
+  ctx.fillRect(450+(x*c-yy*d)*k,450+(x*d+yy*c)*k,size,size);
+ }
+ if(!stopped&&visible)frame=requestAnimationFrame(draw);
+}
+function restart(){cancelAnimationFrame(frame);last=0;control.textContent=stopped?'▷ Play motion':'Ⅱ Pause motion';draw(performance.now())}
+control.onclick=()=>{stopped=!stopped;restart();paintFigures()};
+art.onpointermove=e=>aim=(e.offsetX/art.clientWidth-.5)*.8;
+art.onpointerleave=()=>aim=0;
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;restart()}).observe(art);
+restart();
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+ if(!document.body.classList.contains('present-mode'))return;
+ const el=document.querySelector(a.hash),i=sections.indexOf(el?.closest('section'));
+ if(i>=0){e.preventDefault();setSlide(i);if(el!==sections[i])el.scrollIntoView()}
+}));
+window.addEventListener('resize',updateProgress);
+
+    })();
+  </script>
+</body>
+</html>
